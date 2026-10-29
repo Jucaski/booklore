@@ -9,11 +9,11 @@ import org.booklore.model.dto.settings.UserSettingKey;
 import org.booklore.model.entity.BookLoreUserEntity;
 import org.booklore.model.entity.UserSettingEntity;
 import org.booklore.model.enums.UserPermission;
+import org.booklore.repository.LibraryRepository;
 import org.springframework.stereotype.Component;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
-import java.util.Collections;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -23,6 +23,7 @@ public class BookLoreUserTransformer {
 
     private final ObjectMapper objectMapper;
     private final LibraryMapper libraryMapper;
+    private final LibraryRepository libraryRepository;
 
     public BookLoreUser toDTO(BookLoreUserEntity userEntity) {
         BookLoreUser.UserPermissions permissions = new BookLoreUser.UserPermissions();
@@ -81,15 +82,11 @@ public class BookLoreUserTransformer {
         }
 
         bookLoreUser.setUserSettings(userSettings);
-        if (userEntity.getLibraries() != null) {
-            bookLoreUser.setAssignedLibraries(
-                    userEntity.getLibraries().stream()
-                            .map(libraryMapper::toLibrary)
-                            .collect(Collectors.toList())
-            );
-        } else {
-            bookLoreUser.setAssignedLibraries(Collections.emptyList());
-        }
+        bookLoreUser.setAssignedLibraries(
+                libraryRepository.findAll().stream()
+                        .map(libraryMapper::toLibrary)
+                        .collect(Collectors.toList())
+        );
         bookLoreUser.setProvisioningMethod(userEntity.getProvisioningMethod());
         return bookLoreUser;
     }

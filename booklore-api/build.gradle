@@ -2,10 +2,16 @@ plugins {
     id 'java'
     id 'org.springframework.boot' version '4.0.3'
     id 'io.spring.dependency-management' version '1.1.7'
-    id 'org.hibernate.orm' version '7.2.4.Final'
+    id 'org.hibernate.orm' version '7.2.25.Final'
     id 'com.github.ben-manes.versions' version '0.53.0'
     id 'jacoco'
 }
+
+// Spring Boot 4.0.3 manages Hibernate ORM 7.2.4.Final, which has a bug in
+// EntityInitializerImpl.updateInitializedEntityInstance (NPE on a null loadedState
+// in read-only transactions) that is fixed in 7.2.9.Final. Use the latest 7.2.x
+// patch and keep the enhancer plugin version in sync above.
+ext['hibernate.version'] = '7.2.25.Final'
 
 group = 'org.booklore'
 version = '0.0.1-SNAPSHOT'

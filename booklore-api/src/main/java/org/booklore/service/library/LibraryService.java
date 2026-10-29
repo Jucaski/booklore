@@ -32,7 +32,6 @@ import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.boot.sql.init.dependency.DependsOnDatabaseInitialization;
 import org.springframework.context.event.EventListener;
 import org.springframework.dao.InvalidDataAccessApiUsageException;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -252,15 +251,7 @@ public class LibraryService {
     }
 
     public List<Library> getLibraries() {
-        BookLoreUser user = authenticationService.getAuthenticatedUser();
-        BookLoreUserEntity userEntity = userRepository.findById(user.getId()).orElseThrow(() -> new UsernameNotFoundException("User not found"));
-        List<LibraryEntity> libraries;
-        if (userEntity.getPermissions().isPermissionAdmin()) {
-            libraries = libraryRepository.findAll();
-        } else {
-            List<Long> libraryIds = userEntity.getLibraries().stream().map(LibraryEntity::getId).toList();
-            libraries = libraryRepository.findByIdIn(libraryIds);
-        }
+        List<LibraryEntity> libraries = libraryRepository.findAll();
         return libraries.stream().map(libraryMapper::toLibrary).toList();
     }
 

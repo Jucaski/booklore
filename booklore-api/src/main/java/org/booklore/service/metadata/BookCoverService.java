@@ -28,6 +28,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -544,15 +546,34 @@ public class BookCoverService {
             return;
         }
 
+        Path bookFilePath = bookEntity.getFullFilePath();
+        if (bookFilePath == null) {
+            // The library path is unavailable, but the generated thumbnail and
+            // metadata can still be updated without touching the book file.
+            log.warn("Skipping cover write for book ID {}: book file path is unavailable", bookEntity.getId());
+            return;
+        }
+
         MetadataPersistenceSettings settings = appSettingService.getAppSettings().getMetadataPersistenceSettings();
         boolean convertCbrCb7ToCbz = settings.isConvertCbrCb7ToCbz();
 
         if ((primaryFile.getBookType() != BookFileType.CBX || convertCbrCb7ToCbz)) {
             metadataWriterFactory.getWriter(primaryFile.getBookType())
                     .ifPresent(writer -> {
-                        writerAction.accept(writer, bookEntity);
-                        String newHash = FileFingerprint.generateHash(bookEntity.getFullFilePath());
-                        primaryFile.setCurrentHash(newHash);
+                        try {
+                            writerAction.accept(writer, bookEntity);
+                        } catch (Exception e) {
+                            // A moved/missing book file must not fail the cover update.
+                            log.warn("Could not write cover into book file for book ID {}: {}", bookEntity.getId(), e.getMessage());
+                        }
+                        if (Files.isRegularFile(bookFilePath)) {
+                            try {
+                                String newHash = FileFingerprint.generateHash(bookFilePath);
+                                primaryFile.setCurrentHash(newHash);
+                            } catch (Exception e) {
+                                log.warn("Could not refresh file hash for book ID {}: {}", bookEntity.getId(), e.getMessage());
+                            }
+                        }
                     });
         }
     }
