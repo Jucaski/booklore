@@ -30,6 +30,7 @@ import {BookFlowChartComponent} from './charts/book-flow-chart/book-flow-chart.c
 import {ReadingDebtChartComponent} from './charts/reading-debt-chart/reading-debt-chart.component';
 import {PublicationEraChartComponent} from './charts/publication-era-chart/publication-era-chart.component';
 import {SessionArchetypesChartComponent} from './charts/session-archetypes-chart/session-archetypes-chart.component';
+import {BookCompletionTimeChartComponent} from './charts/book-completion-time-chart/book-completion-time-chart.component';
 import {UserChartConfig, UserChartConfigService} from './service/user-chart-config.service';
 
 @Component({
@@ -63,6 +64,7 @@ import {UserChartConfig, UserChartConfigService} from './service/user-chart-conf
     ReadingDebtChartComponent,
     PublicationEraChartComponent,
     SessionArchetypesChartComponent,
+    BookCompletionTimeChartComponent,
     TranslocoDirective
   ],
   templateUrl: './user-stats.component.html',

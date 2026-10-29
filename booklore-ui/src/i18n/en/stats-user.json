@@ -31,7 +31,8 @@
     "bookFlow": "Book Flow",
     "readingDebt": "Reading Debt Waterfall",
     "publicationEra": "Publication Era vs Rating",
-    "sessionArchetypes": "Session Archetypes"
+    "sessionArchetypes": "Session Archetypes",
+    "bookCompletionTime": "Book Completion Time"
   },
   "sessionHeatmap": {
     "title": "Reading Session Activity",
@@ -526,5 +527,27 @@
     "archetype_night": "Night Owl",
     "noData": "No reading sessions found for this year.",
     "noDataHint": "Track reading sessions to discover your session archetypes."
+  },
+  "bookCompletionTime": {
+    "title": "Book Completion Time",
+    "tooltip": "Choose a book marked as Read to see how many reading sessions it took and how long each session lasted. The tallest bars are your longest sessions, and the total time shows how much time you spent with that book.",
+    "description": "Sessions and minutes for each completed book",
+    "selectBook": "Select a completed book",
+    "loading": "Loading sessions...",
+    "sessions": "Sessions",
+    "totalTime": "Total Time",
+    "avgSession": "Avg Session",
+    "minutes": "Minutes",
+    "sessionNumber": "Session {{ number }}",
+    "axisSession": "Session",
+    "axisMinutes": "Minutes",
+    "tooltipDate": "Date: {{ date }}",
+    "tooltipDuration": "Duration: {{ duration }}",
+    "tooltipProgress": "Progress: {{ start }}% to {{ end }}%",
+    "unknownBook": "Unknown Book",
+    "noData": "No reading sessions found for this book.",
+    "noDataHint": "Sessions are recorded while reading in BookLore.",
+    "noCompletedBooks": "No completed books found.",
+    "noCompletedBooksHint": "Mark a book as Read to see its completion time."
   }
 }
