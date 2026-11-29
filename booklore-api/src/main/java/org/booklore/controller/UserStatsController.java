@@ -184,6 +184,18 @@ public class UserStatsController {
         return ResponseEntity.ok(data);
     }
 
+    @Operation(summary = "Get daily reading hours", description = "Returns reading time per day grouped by book for a given year")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Daily reading hours retrieved successfully"),
+            @ApiResponse(responseCode = "401", description = "Unauthorized")
+    })
+    @GetMapping("/daily-reading-hours")
+    @PreAuthorize("@securityUtil.canAccessUserStats() or @securityUtil.isAdmin()")
+    public ResponseEntity<List<DailyReadingHoursResponse>> getDailyReadingHours(@RequestParam int year) {
+        List<DailyReadingHoursResponse> data = readingSessionService.getDailyReadingHours(year);
+        return ResponseEntity.ok(data);
+    }
+
     @Operation(summary = "Get session scatter data", description = "Returns individual session data points for scatter plot visualization")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Session scatter data retrieved successfully"),

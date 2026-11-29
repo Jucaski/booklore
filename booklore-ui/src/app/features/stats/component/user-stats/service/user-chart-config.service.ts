@@ -25,6 +25,8 @@ import {ReadingDebtChartComponent} from '../charts/reading-debt-chart/reading-de
 import {PublicationEraChartComponent} from '../charts/publication-era-chart/publication-era-chart.component';
 import {SessionArchetypesChartComponent} from '../charts/session-archetypes-chart/session-archetypes-chart.component';
 import {BookCompletionTimeChartComponent} from '../charts/book-completion-time-chart/book-completion-time-chart.component';
+import {DailyReadingHoursChartComponent} from '../charts/daily-reading-hours-chart/daily-reading-hours-chart.component';
+import {MonthlyReadingHoursChartComponent} from '../charts/monthly-reading-hours-chart/monthly-reading-hours-chart.component';
 
 export interface UserChartConfig {
   id: string;
@@ -67,6 +69,8 @@ export class UserChartConfigService {
     'publication-era': 'statsUser.chartNames.publicationEra',
     'session-archetypes': 'statsUser.chartNames.sessionArchetypes',
     'book-completion-time': 'statsUser.chartNames.bookCompletionTime',
+    'daily-reading-hours': 'statsUser.chartNames.dailyReadingHours',
+    'monthly-reading-hours': 'statsUser.chartNames.monthlyReadingHours',
   };
 
   private readonly defaultCharts: UserChartConfig[] = [
@@ -93,7 +97,9 @@ export class UserChartConfigService {
     {id: 'book-flow', title: 'Book Flow', component: BookFlowChartComponent, enabled: true, sizeClass: 'chart-medium', order: 20},
     {id: 'reading-habits', title: 'Reading Habits Analysis', component: ReadingHabitsChartComponent, enabled: true, sizeClass: 'chart-medium', order: 21},
     {id: 'reading-dna', title: 'Reading DNA Profile', component: ReadingDNAChartComponent, enabled: true, sizeClass: 'chart-medium', order: 22},
-    {id: 'book-completion-time', title: 'Book Completion Time', component: BookCompletionTimeChartComponent, enabled: true, sizeClass: 'chart-full', order: 23}
+    {id: 'book-completion-time', title: 'Book Completion Time', component: BookCompletionTimeChartComponent, enabled: true, sizeClass: 'chart-full', order: 23},
+    {id: 'daily-reading-hours', title: 'Daily Reading Hours', component: DailyReadingHoursChartComponent, enabled: true, sizeClass: 'chart-full', order: 24},
+    {id: 'monthly-reading-hours', title: 'Monthly Reading Hours', component: MonthlyReadingHoursChartComponent, enabled: true, sizeClass: 'chart-medium', order: 25}
   ];
 
   private chartsSubject = new BehaviorSubject<UserChartConfig[]>(this.loadChartConfig());

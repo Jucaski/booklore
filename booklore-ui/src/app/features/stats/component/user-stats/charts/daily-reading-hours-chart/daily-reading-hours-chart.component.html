@@ -1,0 +1,53 @@
+<ng-container *transloco="let t; prefix: 'statsUser.dailyReadingHours'">
+<div class="daily-reading-hours-container">
+  <div class="chart-header">
+    <div class="chart-title">
+      <h3>
+        <i class="pi pi-chart-bar daily-reading-hours-icon"></i>
+        {{ t('title') }}
+        <i class="pi pi-question-circle chart-info-icon"
+           [pTooltip]="t('tooltip')"
+           tooltipPosition="bottom"
+           tooltipStyleClass="chart-info-tooltip"
+           [appendTo]="'body'"></i>
+      </h3>
+      <p class="chart-description">{{ t('description') }}</p>
+    </div>
+    <div class="year-nav">
+      <button class="nav-btn" (click)="changeYear(-1)" [title]="t('previousYear')">
+        <i class="pi pi-chevron-left"></i>
+      </button>
+      <span class="year-label">{{ currentYear }}</span>
+      <button class="nav-btn" (click)="changeYear(1)" [title]="t('nextYear')">
+        <i class="pi pi-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+
+  @if (hasData) {
+    <div class="stats-row">
+      <div class="stat-card total">
+        <span class="stat-value-sm">{{ totalHours }}</span>
+        <span class="stat-label">{{ t('totalHours') }}</span>
+      </div>
+      <div class="stat-card days">
+        <span class="stat-value">{{ daysRead }}</span>
+        <span class="stat-label">{{ t('daysRead') }}</span>
+      </div>
+      <div class="stat-card books">
+        <span class="stat-value">{{ booksRead }}</span>
+        <span class="stat-label">{{ t('booksRead') }}</span>
+      </div>
+    </div>
+    <div class="chart-wrapper">
+      <canvas baseChart [data]="chartData" [options]="chartOptions" [type]="chartType"></canvas>
+    </div>
+  } @else {
+    <div class="no-data-message">
+      <i class="pi pi-info-circle"></i>
+      <p>{{ t('noData') }}</p>
+      <small>{{ t('noDataHint') }}</small>
+    </div>
+  }
+</div>
+</ng-container>

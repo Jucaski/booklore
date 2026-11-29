@@ -32,7 +32,9 @@
     "readingDebt": "Reading Debt Waterfall",
     "publicationEra": "Publication Era vs Rating",
     "sessionArchetypes": "Session Archetypes",
-    "bookCompletionTime": "Book Completion Time"
+    "bookCompletionTime": "Book Completion Time",
+    "dailyReadingHours": "Daily Reading Hours",
+    "monthlyReadingHours": "Monthly Reading Hours"
   },
   "sessionHeatmap": {
     "title": "Reading Session Activity",
@@ -549,5 +551,39 @@
     "noDataHint": "Sessions are recorded while reading in BookLore.",
     "noCompletedBooks": "No completed books found.",
     "noCompletedBooksHint": "Mark a book as Read to see its completion time."
+  },
+  "dailyReadingHours": {
+    "title": "Daily Reading Hours",
+    "tooltip": "Each bar is a day of the selected year, and the bar height is the number of hours you read that day. Colors identify the books you read, and multiple books on the same day are stacked together. Hover a day to see each book's time and the daily total. If you read more than 10 books in a year, the rest are grouped as Other.",
+    "description": "Hours read each day, stacked by book",
+    "previousYear": "Previous year",
+    "nextYear": "Next year",
+    "totalHours": "Total Hours",
+    "daysRead": "Days Read",
+    "booksRead": "Books",
+    "other": "Other",
+    "axisDay": "Day",
+    "axisHours": "Hours",
+    "tooltipTotal": "Total: {{ hours }}",
+    "lessThanMinute": "<1m",
+    "unknownBook": "Unknown Book",
+    "noData": "No reading sessions found for this year.",
+    "noDataHint": "Track reading sessions to see your daily reading hours."
+  },
+  "monthlyReadingHours": {
+    "title": "Monthly Reading Hours",
+    "tooltip": "Shows the total number of hours you read each month. The cards above the chart show the total hours for the year, your best month, and how many months had reading activity.",
+    "description": "Total reading hours per month",
+    "previousYear": "Previous year",
+    "nextYear": "Next year",
+    "totalHours": "Total Hours",
+    "bestMonth": "Best Month",
+    "monthsRead": "Months Read",
+    "hours": "Hours",
+    "axisMonth": "Month",
+    "axisHours": "Hours",
+    "lessThanMinute": "<1m",
+    "noData": "No reading sessions found for this year.",
+    "noDataHint": "Track reading sessions to see your monthly reading hours."
   }
 }

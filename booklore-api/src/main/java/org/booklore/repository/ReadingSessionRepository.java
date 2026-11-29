@@ -213,4 +213,22 @@ public interface ReadingSessionRepository extends JpaRepository<ReadingSessionEn
             @Param("userId") Long userId,
             @Param("year") int year,
             @Param("tzOffset") String tzOffset);
+
+    @Query(value = """
+            SELECT
+                DATE(CONVERT_TZ(rs.start_time, '+00:00', :tzOffset)) as date,
+                rs.book_id as bookId,
+                COALESCE(bm.title, 'Unknown Book') as bookTitle,
+                SUM(rs.duration_seconds) as durationSeconds
+            FROM reading_sessions rs
+            LEFT JOIN book_metadata bm ON bm.book_id = rs.book_id
+            WHERE rs.user_id = :userId
+            AND YEAR(CONVERT_TZ(rs.start_time, '+00:00', :tzOffset)) = :year
+            GROUP BY DATE(CONVERT_TZ(rs.start_time, '+00:00', :tzOffset)), rs.book_id, bm.title
+            ORDER BY date, bookTitle
+            """, nativeQuery = true)
+    List<DailyReadingHoursDto> findDailyReadingHoursByUserAndYear(
+            @Param("userId") Long userId,
+            @Param("year") int year,
+            @Param("tzOffset") String tzOffset);
 }

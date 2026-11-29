@@ -4,6 +4,7 @@ import org.booklore.config.security.service.AuthenticationService;
 import org.booklore.exception.ApiError;
 import org.booklore.model.dto.BookLoreUser;
 import org.booklore.model.dto.CompletionRaceSessionDto;
+import org.booklore.model.dto.DailyReadingHoursDto;
 import org.booklore.model.dto.request.ReadingSessionRequest;
 import org.booklore.model.dto.PageTurnerSessionDto;
 import org.booklore.model.dto.ProgressPercentDto;
@@ -491,6 +492,22 @@ public class ReadingSessionService {
         if (row.getPdfProgressPercent() != null) max = Math.max(max, row.getPdfProgressPercent());
         if (row.getCbxProgressPercent() != null) max = Math.max(max, row.getCbxProgressPercent());
         return max;
+    }
+
+    @Transactional(readOnly = true)
+    public List<DailyReadingHoursResponse> getDailyReadingHours(int year) {
+        BookLoreUser authenticatedUser = authenticationService.getAuthenticatedUser();
+        Long userId = authenticatedUser.getId();
+
+        return readingSessionRepository.findDailyReadingHoursByUserAndYear(userId, year, getTimezoneOffset())
+                .stream()
+                .map(dto -> DailyReadingHoursResponse.builder()
+                        .date(dto.getDate())
+                        .bookId(dto.getBookId())
+                        .bookTitle(dto.getBookTitle())
+                        .durationSeconds(dto.getDurationSeconds())
+                        .build())
+                .collect(Collectors.toList());
     }
 
     @Transactional(readOnly = true)

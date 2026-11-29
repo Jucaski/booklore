@@ -76,6 +76,13 @@ export interface SessionScatterResponse {
   dayOfWeek: number;
 }
 
+export interface DailyReadingHoursResponse {
+  date: string;
+  bookId: number;
+  bookTitle: string;
+  durationSeconds: number;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -162,6 +169,13 @@ export class UserStatsService {
   getSessionScatter(year: number): Observable<SessionScatterResponse[]> {
     return this.http.get<SessionScatterResponse[]>(
       `${this.readingSessionsUrl}/session-scatter`,
+      {params: {year: year.toString()}}
+    );
+  }
+
+  getDailyReadingHours(year: number): Observable<DailyReadingHoursResponse[]> {
+    return this.http.get<DailyReadingHoursResponse[]>(
+      `${this.readingSessionsUrl}/daily-reading-hours`,
       {params: {year: year.toString()}}
     );
   }
