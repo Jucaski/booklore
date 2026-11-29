@@ -34,7 +34,9 @@
     "sessionArchetypes": "Session Archetypes",
     "bookCompletionTime": "Book Completion Time",
     "dailyReadingHours": "Daily Reading Hours",
-    "monthlyReadingHours": "Monthly Reading Hours"
+    "monthlyReadingHours": "Monthly Reading Hours",
+    "completedBooksCalendar": "Completed Books Calendar",
+    "completedBooksByMonth": "Completed Books by Month"
   },
   "sessionHeatmap": {
     "title": "Reading Session Activity",
@@ -582,8 +584,44 @@
     "hours": "Hours",
     "axisMonth": "Month",
     "axisHours": "Hours",
+    "tooltipHours": "Hours read: {{ hours }}",
+    "tooltipCompleted": "Completed books: {{ count }}",
     "lessThanMinute": "<1m",
     "noData": "No reading sessions found for this year.",
     "noDataHint": "Track reading sessions to see your monthly reading hours."
+  },
+  "completedBooksCalendar": {
+    "title": "Completed Books Calendar",
+    "info": "A month calendar showing the covers of books you finished. Hover a cover to see the title and how much reading time it took to finish that book.",
+    "description": "See which books you completed each day",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "finishedThisMonth": "Finished This Month",
+    "readingTime": "Reading Time",
+    "finishedThisYear": "Finished This Year",
+    "bookTooltip": "{{ title }} - Time to complete: {{ time }}",
+    "unknownBook": "Unknown Book",
+    "loading": "Loading completed books...",
+    "lessThanMinute": "<1m"
+  },
+  "completedBooksByMonth": {
+    "title": "Completed Books by Month",
+    "info": "A table of the 12 months of the selected year, listing the covers of every book you finished in each month. Hover a cover to see its title, finish date and the reading time it took.",
+    "description": "Every book you finished, month by month",
+    "previousYear": "Previous year",
+    "nextYear": "Next year",
+    "finishedThisYear": "Finished This Year",
+    "bestMonth": "Best Month",
+    "monthlyAverage": "Avg / Month",
+    "month": "Month",
+    "books": "Books",
+    "readingTime": "Reading Time",
+    "covers": "Finished Books",
+    "total": "Total",
+    "noBooks": "No books finished",
+    "bookTooltip": "{{ title }} - Finished {{ date }} - Time to complete: {{ time }}",
+    "unknownBook": "Unknown Book",
+    "loading": "Loading completed books...",
+    "lessThanMinute": "<1m"
   }
 }

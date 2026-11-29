@@ -3,7 +3,7 @@ import {CommonModule} from '@angular/common';
 import {BaseChartDirective} from 'ng2-charts';
 import {Tooltip} from 'primeng/tooltip';
 import {ChartConfiguration, ChartData} from 'chart.js';
-import {EMPTY, Subject} from 'rxjs';
+import {forkJoin, of, Subject} from 'rxjs';
 import {catchError, takeUntil} from 'rxjs/operators';
 import {DailyReadingHoursResponse, UserStatsService} from '../../../../../settings/user-management/user-stats.service';
 import {TranslocoDirective, TranslocoService} from '@jsverse/transloco';
@@ -36,6 +36,8 @@ export class MonthlyReadingHoursChartComponent implements OnInit, OnDestroy {
 
   public chartData: ChartData<'bar', number[], string> = {labels: [], datasets: []};
 
+  private completedBooksByMonth = new Array<number>(12).fill(0);
+
   public readonly chartOptions: ChartConfiguration<'bar'>['options'] = {
     responsive: true,
     maintainAspectRatio: false,
@@ -55,7 +57,14 @@ export class MonthlyReadingHoursChartComponent implements OnInit, OnDestroy {
             const index = items[0]?.dataIndex ?? 0;
             return this.monthLabel(index);
           },
-          label: (ctx) => this.formatHours(ctx.parsed.y ?? 0)
+          label: (ctx) => [
+            this.t.translate('statsUser.monthlyReadingHours.tooltipHours', {
+              hours: this.formatHours(ctx.parsed.y ?? 0)
+            }),
+            this.t.translate('statsUser.monthlyReadingHours.tooltipCompleted', {
+              count: this.completedBooksByMonth[ctx.dataIndex] ?? 0
+            })
+          ]
         }
       },
       datalabels: {display: false}
@@ -108,15 +117,30 @@ export class MonthlyReadingHoursChartComponent implements OnInit, OnDestroy {
   }
 
   private loadData(year: number): void {
-    this.userStatsService.getDailyReadingHours(year)
-      .pipe(
-        takeUntil(this.destroy$),
+    forkJoin({
+      hours: this.userStatsService.getDailyReadingHours(year).pipe(
         catchError((error) => {
           console.error('Error loading monthly reading hours:', error);
-          return EMPTY;
+          return of([]);
+        })
+      ),
+      completed: this.userStatsService.getCompletionTimelineForYear(year).pipe(
+        catchError((error) => {
+          console.error('Error loading completed books for the month:', error);
+          return of([]);
         })
       )
-      .subscribe(data => this.processData(data, year));
+    })
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(({hours, completed}) => {
+        this.completedBooksByMonth = new Array<number>(12).fill(0);
+        for (const month of completed) {
+          if (month.month >= 1 && month.month <= 12) {
+            this.completedBooksByMonth[month.month - 1] = month.finishedBooks ?? 0;
+          }
+        }
+        this.processData(hours, year);
+      });
   }
 
   private processData(data: DailyReadingHoursResponse[], year: number): void {

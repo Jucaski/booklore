@@ -1,0 +1,270 @@
+.completed-books-by-month-container {
+  width: 100%;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  .chart-title {
+    flex: 1;
+    min-width: 200px;
+
+    h3 {
+      color: var(--text-color, #ffffff);
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin: 0 0 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .chart-description {
+      color: var(--text-secondary-color);
+      font-size: 0.9rem;
+      margin: 0;
+      line-height: 1.4;
+    }
+  }
+
+  .year-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      color: var(--text-color, #ffffff);
+      padding: 0.3rem 0.5rem;
+      cursor: pointer;
+      transition: background 0.2s;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+    }
+
+    .year-label {
+      color: var(--text-color, #ffffff);
+      font-weight: 600;
+      font-size: 1rem;
+      min-width: 60px;
+      text-align: center;
+    }
+  }
+}
+
+.completed-books-by-month-icon {
+  font-size: 1.5rem;
+  color: #26a69a;
+}
+
+.stats-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+
+  .stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    flex: 1;
+    min-width: 80px;
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-color, #ffffff);
+    }
+
+    .stat-value-sm {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-color, #ffffff);
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-secondary-color);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 0.25rem;
+    }
+
+    &.year .stat-value {
+      color: #ff9800;
+    }
+
+    &.best .stat-value-sm {
+      color: #4caf50;
+    }
+
+    &.average .stat-value {
+      color: #42a5f5;
+    }
+  }
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.months-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+
+  th,
+  td {
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  thead th {
+    color: var(--text-secondary-color);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  tbody tr {
+    transition: background 0.15s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    &.future {
+      opacity: 0.45;
+    }
+
+    &.has-books .col-count {
+      color: #4caf50;
+    }
+  }
+
+  tfoot td {
+    font-weight: 600;
+    color: var(--text-color, #ffffff);
+    border-bottom: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .col-month {
+    color: var(--text-color, #ffffff);
+    font-weight: 500;
+    white-space: nowrap;
+    width: 130px;
+    text-transform: capitalize;
+  }
+
+  .col-count {
+    font-weight: 600;
+    text-align: center;
+    width: 70px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .col-time {
+    color: var(--text-secondary-color);
+    white-space: nowrap;
+    width: 100px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  thead .col-count {
+    text-align: center;
+  }
+
+  .no-books {
+    color: var(--text-secondary-color);
+    font-size: 0.8rem;
+    opacity: 0.6;
+  }
+
+  .book-covers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .book-cover {
+    width: 34px;
+    height: 51px;
+    object-fit: cover;
+    border-radius: 3px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    cursor: help;
+    transition: transform 0.15s ease;
+
+    &:hover {
+      transform: scale(1.08);
+    }
+  }
+}
+
+.no-data-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  text-align: center;
+  color: var(--text-secondary-color);
+
+  i {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+  }
+
+  p {
+    font-size: 1rem;
+    margin: 0 0 0.5rem 0;
+    color: var(--text-color, #ffffff);
+  }
+}
+
+@media (max-width: 768px) {
+  .months-table {
+    font-size: 0.8rem;
+
+    th,
+    td {
+      padding: 0.4rem 0.5rem;
+    }
+
+    .col-month {
+      width: 90px;
+    }
+
+    .col-time {
+      display: none;
+    }
+
+    .book-cover {
+      width: 24px;
+      height: 36px;
+    }
+  }
+}

@@ -231,4 +231,26 @@ public interface ReadingSessionRepository extends JpaRepository<ReadingSessionEn
             @Param("userId") Long userId,
             @Param("year") int year,
             @Param("tzOffset") String tzOffset);
+
+    @Query(value = """
+            SELECT
+                DATE(CONVERT_TZ(COALESCE(ubp.date_finished, ubp.read_status_modified_time, ubp.last_read_time), '+00:00', :tzOffset)) as finishedDate,
+                b.id as bookId,
+                COALESCE(bm.title, 'Unknown Book') as bookTitle,
+                COALESCE(SUM(rs.duration_seconds), 0) as totalDurationSeconds
+            FROM user_book_progress ubp
+            JOIN book b ON b.id = ubp.book_id
+            LEFT JOIN book_metadata bm ON bm.book_id = b.id
+            LEFT JOIN reading_sessions rs ON rs.book_id = b.id AND rs.user_id = :userId
+                AND rs.start_time <= COALESCE(ubp.date_finished, ubp.read_status_modified_time, ubp.last_read_time)
+            WHERE ubp.user_id = :userId
+            AND ubp.read_status = 'READ'
+            AND YEAR(CONVERT_TZ(COALESCE(ubp.date_finished, ubp.read_status_modified_time, ubp.last_read_time), '+00:00', :tzOffset)) = :year
+            GROUP BY DATE(CONVERT_TZ(COALESCE(ubp.date_finished, ubp.read_status_modified_time, ubp.last_read_time), '+00:00', :tzOffset)), b.id, bm.title
+            ORDER BY finishedDate, bookTitle
+            """, nativeQuery = true)
+    List<CompletedBookCalendarDto> findCompletedBooksForCalendarByUserAndYear(
+            @Param("userId") Long userId,
+            @Param("year") int year,
+            @Param("tzOffset") String tzOffset);
 }

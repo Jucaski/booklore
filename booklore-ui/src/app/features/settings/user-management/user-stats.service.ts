@@ -83,6 +83,13 @@ export interface DailyReadingHoursResponse {
   durationSeconds: number;
 }
 
+export interface CompletedBookCalendarResponse {
+  bookId: number;
+  bookTitle: string;
+  finishedDate: string;
+  totalDurationSeconds: number;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -176,6 +183,13 @@ export class UserStatsService {
   getDailyReadingHours(year: number): Observable<DailyReadingHoursResponse[]> {
     return this.http.get<DailyReadingHoursResponse[]>(
       `${this.readingSessionsUrl}/daily-reading-hours`,
+      {params: {year: year.toString()}}
+    );
+  }
+
+  getCompletedBooksForCalendar(year: number): Observable<CompletedBookCalendarResponse[]> {
+    return this.http.get<CompletedBookCalendarResponse[]>(
+      `${this.readingSessionsUrl}/completed-books-calendar`,
       {params: {year: year.toString()}}
     );
   }

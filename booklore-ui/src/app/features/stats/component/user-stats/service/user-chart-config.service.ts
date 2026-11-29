@@ -27,6 +27,8 @@ import {SessionArchetypesChartComponent} from '../charts/session-archetypes-char
 import {BookCompletionTimeChartComponent} from '../charts/book-completion-time-chart/book-completion-time-chart.component';
 import {DailyReadingHoursChartComponent} from '../charts/daily-reading-hours-chart/daily-reading-hours-chart.component';
 import {MonthlyReadingHoursChartComponent} from '../charts/monthly-reading-hours-chart/monthly-reading-hours-chart.component';
+import {CompletedBooksCalendarChartComponent} from '../charts/completed-books-calendar-chart/completed-books-calendar-chart.component';
+import {CompletedBooksByMonthChartComponent} from '../charts/completed-books-by-month-chart/completed-books-by-month-chart.component';
 
 export interface UserChartConfig {
   id: string;
@@ -71,6 +73,8 @@ export class UserChartConfigService {
     'book-completion-time': 'statsUser.chartNames.bookCompletionTime',
     'daily-reading-hours': 'statsUser.chartNames.dailyReadingHours',
     'monthly-reading-hours': 'statsUser.chartNames.monthlyReadingHours',
+    'completed-books-calendar': 'statsUser.chartNames.completedBooksCalendar',
+    'completed-books-by-month': 'statsUser.chartNames.completedBooksByMonth',
   };
 
   private readonly defaultCharts: UserChartConfig[] = [
@@ -99,7 +103,9 @@ export class UserChartConfigService {
     {id: 'reading-dna', title: 'Reading DNA Profile', component: ReadingDNAChartComponent, enabled: true, sizeClass: 'chart-medium', order: 22},
     {id: 'book-completion-time', title: 'Book Completion Time', component: BookCompletionTimeChartComponent, enabled: true, sizeClass: 'chart-full', order: 23},
     {id: 'daily-reading-hours', title: 'Daily Reading Hours', component: DailyReadingHoursChartComponent, enabled: true, sizeClass: 'chart-full', order: 24},
-    {id: 'monthly-reading-hours', title: 'Monthly Reading Hours', component: MonthlyReadingHoursChartComponent, enabled: true, sizeClass: 'chart-medium', order: 25}
+    {id: 'monthly-reading-hours', title: 'Monthly Reading Hours', component: MonthlyReadingHoursChartComponent, enabled: true, sizeClass: 'chart-medium', order: 25},
+    {id: 'completed-books-calendar', title: 'Completed Books Calendar', component: CompletedBooksCalendarChartComponent, enabled: true, sizeClass: 'chart-full', order: 26},
+    {id: 'completed-books-by-month', title: 'Completed Books by Month', component: CompletedBooksByMonthChartComponent, enabled: true, sizeClass: 'chart-full', order: 27}
   ];
 
   private chartsSubject = new BehaviorSubject<UserChartConfig[]>(this.loadChartConfig());

@@ -1,0 +1,77 @@
+<ng-container *transloco="let t; prefix: 'statsUser.completedBooksCalendar'">
+<div class="completed-books-calendar-container">
+  <div class="chart-header">
+    <div class="chart-title">
+      <h3>
+        <i class="pi pi-calendar completed-books-calendar-icon"></i>
+        {{ t('title') }}
+        <i class="pi pi-question-circle chart-info-icon"
+           [pTooltip]="t('info')"
+           tooltipPosition="bottom"
+           tooltipStyleClass="chart-info-tooltip"
+           [appendTo]="'body'"></i>
+      </h3>
+      <p class="chart-description">{{ t('description') }}</p>
+    </div>
+    <div class="month-nav">
+      <button class="nav-btn" (click)="changeMonth(-1)" [title]="t('previousMonth')">
+        <i class="pi pi-chevron-left"></i>
+      </button>
+      <span class="month-label">{{ monthTitle }}</span>
+      <button class="nav-btn" (click)="changeMonth(1)" [title]="t('nextMonth')">
+        <i class="pi pi-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="no-data-message">
+      <i class="pi pi-spin pi-spinner"></i>
+      <p>{{ t('loading') }}</p>
+    </div>
+  } @else {
+    <div class="stats-row">
+      <div class="stat-card finished">
+        <span class="stat-value">{{ monthFinished }}</span>
+        <span class="stat-label">{{ t('finishedThisMonth') }}</span>
+      </div>
+      <div class="stat-card time">
+        <span class="stat-value-sm">{{ monthReadingTime }}</span>
+        <span class="stat-label">{{ t('readingTime') }}</span>
+      </div>
+      <div class="stat-card year">
+        <span class="stat-value">{{ yearFinished }}</span>
+        <span class="stat-label">{{ t('finishedThisYear') }}</span>
+      </div>
+    </div>
+
+    <div class="calendar-wrapper">
+      <div class="weekday-header">
+        @for (label of weekdayLabels; track label) {
+          <span>{{ label }}</span>
+        }
+      </div>
+      <div class="calendar-grid">
+        @for (day of calendarDays; track $index) {
+          <div class="calendar-day" [class.empty]="day.day === 0">
+            @if (day.day > 0) {
+              <span class="day-number">{{ day.day }}</span>
+              <div class="book-covers">
+                @for (book of day.books; track book.bookId) {
+                  <img class="book-cover"
+                       [src]="coverUrl(book.bookId)"
+                       [alt]="book.bookTitle"
+                       [pTooltip]="bookTooltip(book)"
+                       tooltipPosition="top"
+                       tooltipStyleClass="session-timeline-tooltip"
+                       [appendTo]="'body'">
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>
+</ng-container>

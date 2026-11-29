@@ -33,6 +33,8 @@ import {SessionArchetypesChartComponent} from './charts/session-archetypes-chart
 import {BookCompletionTimeChartComponent} from './charts/book-completion-time-chart/book-completion-time-chart.component';
 import {DailyReadingHoursChartComponent} from './charts/daily-reading-hours-chart/daily-reading-hours-chart.component';
 import {MonthlyReadingHoursChartComponent} from './charts/monthly-reading-hours-chart/monthly-reading-hours-chart.component';
+import {CompletedBooksCalendarChartComponent} from './charts/completed-books-calendar-chart/completed-books-calendar-chart.component';
+import {CompletedBooksByMonthChartComponent} from './charts/completed-books-by-month-chart/completed-books-by-month-chart.component';
 import {UserChartConfig, UserChartConfigService} from './service/user-chart-config.service';
 
 @Component({
@@ -69,6 +71,8 @@ import {UserChartConfig, UserChartConfigService} from './service/user-chart-conf
     BookCompletionTimeChartComponent,
     DailyReadingHoursChartComponent,
     MonthlyReadingHoursChartComponent,
+    CompletedBooksCalendarChartComponent,
+    CompletedBooksByMonthChartComponent,
     TranslocoDirective
   ],
   templateUrl: './user-stats.component.html',

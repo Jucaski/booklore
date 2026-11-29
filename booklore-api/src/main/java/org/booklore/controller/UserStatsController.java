@@ -184,6 +184,18 @@ public class UserStatsController {
         return ResponseEntity.ok(data);
     }
 
+    @Operation(summary = "Get completed books calendar", description = "Returns books completed in a given year with their completion date and total reading time")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Completed books retrieved successfully"),
+            @ApiResponse(responseCode = "401", description = "Unauthorized")
+    })
+    @GetMapping("/completed-books-calendar")
+    @PreAuthorize("@securityUtil.canAccessUserStats() or @securityUtil.isAdmin()")
+    public ResponseEntity<List<CompletedBookCalendarResponse>> getCompletedBooksForCalendar(@RequestParam int year) {
+        List<CompletedBookCalendarResponse> data = readingSessionService.getCompletedBooksForCalendar(year);
+        return ResponseEntity.ok(data);
+    }
+
     @Operation(summary = "Get daily reading hours", description = "Returns reading time per day grouped by book for a given year")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Daily reading hours retrieved successfully"),

@@ -3,6 +3,7 @@ package org.booklore.service;
 import org.booklore.config.security.service.AuthenticationService;
 import org.booklore.exception.ApiError;
 import org.booklore.model.dto.BookLoreUser;
+import org.booklore.model.dto.CompletedBookCalendarDto;
 import org.booklore.model.dto.CompletionRaceSessionDto;
 import org.booklore.model.dto.DailyReadingHoursDto;
 import org.booklore.model.dto.request.ReadingSessionRequest;
@@ -492,6 +493,22 @@ public class ReadingSessionService {
         if (row.getPdfProgressPercent() != null) max = Math.max(max, row.getPdfProgressPercent());
         if (row.getCbxProgressPercent() != null) max = Math.max(max, row.getCbxProgressPercent());
         return max;
+    }
+
+    @Transactional(readOnly = true)
+    public List<CompletedBookCalendarResponse> getCompletedBooksForCalendar(int year) {
+        BookLoreUser authenticatedUser = authenticationService.getAuthenticatedUser();
+        Long userId = authenticatedUser.getId();
+
+        return readingSessionRepository.findCompletedBooksForCalendarByUserAndYear(userId, year, getTimezoneOffset())
+                .stream()
+                .map(dto -> CompletedBookCalendarResponse.builder()
+                        .bookId(dto.getBookId())
+                        .bookTitle(dto.getBookTitle())
+                        .finishedDate(dto.getFinishedDate())
+                        .totalDurationSeconds(dto.getTotalDurationSeconds())
+                        .build())
+                .collect(Collectors.toList());
     }
 
     @Transactional(readOnly = true)

@@ -1,0 +1,97 @@
+<ng-container *transloco="let t; prefix: 'statsUser.completedBooksByMonth'">
+<div class="completed-books-by-month-container">
+  <div class="chart-header">
+    <div class="chart-title">
+      <h3>
+        <i class="pi pi-table completed-books-by-month-icon"></i>
+        {{ t('title') }}
+        <i class="pi pi-question-circle chart-info-icon"
+           [pTooltip]="t('info')"
+           tooltipPosition="bottom"
+           tooltipStyleClass="chart-info-tooltip"
+           [appendTo]="'body'"></i>
+      </h3>
+      <p class="chart-description">{{ t('description') }}</p>
+    </div>
+    <div class="year-nav">
+      <button class="nav-btn" (click)="changeYear(-1)" [title]="t('previousYear')">
+        <i class="pi pi-chevron-left"></i>
+      </button>
+      <span class="year-label">{{ currentYear }}</span>
+      <button class="nav-btn" (click)="changeYear(1)" [title]="t('nextYear')">
+        <i class="pi pi-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="no-data-message">
+      <i class="pi pi-spin pi-spinner"></i>
+      <p>{{ t('loading') }}</p>
+    </div>
+  } @else {
+    <div class="stats-row">
+      <div class="stat-card year">
+        <span class="stat-value">{{ yearFinished }}</span>
+        <span class="stat-label">{{ t('finishedThisYear') }}</span>
+      </div>
+      <div class="stat-card best">
+        <span class="stat-value-sm">{{ bestMonthLabel }}</span>
+        <span class="stat-label">{{ t('bestMonth') }}</span>
+      </div>
+      <div class="stat-card average">
+        <span class="stat-value">{{ monthlyAverage }}</span>
+        <span class="stat-label">{{ t('monthlyAverage') }}</span>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="months-table">
+        <thead>
+          <tr>
+            <th class="col-month">{{ t('month') }}</th>
+            <th class="col-count">{{ t('books') }}</th>
+            <th class="col-time">{{ t('readingTime') }}</th>
+            <th class="col-covers">{{ t('covers') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows; track row.monthIndex) {
+            <tr [class.future]="row.isFuture" [class.has-books]="row.books.length > 0">
+              <td class="col-month">{{ row.label }}</td>
+              <td class="col-count">{{ row.books.length }}</td>
+              <td class="col-time">{{ row.readingTime }}</td>
+              <td class="col-covers">
+                @if (row.books.length > 0) {
+                  <div class="book-covers">
+                    @for (book of row.books; track book.bookId) {
+                      <img class="book-cover"
+                           [src]="coverUrl(book.bookId)"
+                           [alt]="book.bookTitle"
+                           loading="lazy"
+                           [pTooltip]="bookTooltip(book)"
+                           tooltipPosition="top"
+                           tooltipStyleClass="session-timeline-tooltip"
+                           [appendTo]="'body'">
+                    }
+                  </div>
+                } @else {
+                  <span class="no-books">{{ t('noBooks') }}</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <td class="col-month">{{ t('total') }}</td>
+            <td class="col-count">{{ yearFinished }}</td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  }
+</div>
+</ng-container>

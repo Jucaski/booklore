@@ -147,6 +147,12 @@
           @case ('monthly-reading-hours') {
             <app-monthly-reading-hours-chart [initialYear]="currentYear"></app-monthly-reading-hours-chart>
           }
+          @case ('completed-books-calendar') {
+            <app-completed-books-calendar-chart></app-completed-books-calendar-chart>
+          }
+          @case ('completed-books-by-month') {
+            <app-completed-books-by-month-chart [initialYear]="currentYear"></app-completed-books-by-month-chart>
+          }
         }
       </div>
     }
