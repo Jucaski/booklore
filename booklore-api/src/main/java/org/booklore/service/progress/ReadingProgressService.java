@@ -233,7 +233,11 @@ public class ReadingProgressService {
         }
 
         if (percentage != null) {
-            progress.setReadStatus(calculateReadStatus(percentage, progress.getReadStatus()));
+            ReadStatus newStatus = calculateReadStatus(percentage, progress.getReadStatus());
+            progress.setReadStatus(newStatus);
+            if (newStatus == ReadStatus.READ && progress.getDateFinished() == null) {
+                progress.setDateFinished(now);
+            }
             BookFileEntity primaryFile = book.getPrimaryBookFile();
             if (primaryFile != null) {
                 setProgressPercent(progress, primaryFile.getBookType(), percentage);
@@ -400,6 +404,12 @@ public class ReadingProgressService {
     }
 
     private ReadStatus calculateReadStatus(Float percentage, ReadStatus currentStatus) {
+        // Once a book is finished it stays READ: navigating back through it must not
+        // downgrade the status. Only an explicit manual status change can undo it.
+        if (currentStatus == ReadStatus.READ) {
+            return ReadStatus.READ;
+        }
+
         ReadStatus newStatus;
         if (percentage >= COMPLETED_THRESHOLD) {
             newStatus = ReadStatus.READ;

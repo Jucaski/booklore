@@ -236,7 +236,7 @@ class KoboStatusSyncProtectionTest {
         }
 
         @Test
-        @DisplayName("Status synced 15s ago -> buffer expired -> Kobo progress can now update status (e.g., re-reading)")
+        @DisplayName("Status synced 15s ago -> buffer expired -> Kobo progress can now update status")
         void allowStatusUpdate_AfterBufferExpires() {
             Instant sentTime = Instant.now().minusSeconds(15);
             Instant modifiedTime = sentTime.minusSeconds(10);
@@ -244,7 +244,7 @@ class KoboStatusSyncProtectionTest {
             UserBookProgressEntity existingProgress = new UserBookProgressEntity();
             existingProgress.setUser(testUserEntity);
             existingProgress.setBook(testBook);
-            existingProgress.setReadStatus(ReadStatus.READ);
+            existingProgress.setReadStatus(ReadStatus.PAUSED);
             existingProgress.setReadStatusModifiedTime(modifiedTime);
             existingProgress.setKoboStatusSentTime(sentTime);
 
@@ -384,22 +384,24 @@ class KoboStatusSyncProtectionTest {
     class ReReadingScenario {
 
         @Test
-        @DisplayName("Book marked READ, synced 5min ago, now progress at 50% -> becomes READING")
-        void allowReReading_AfterSyncAndBuffer() {
+        @DisplayName("Book marked READ, synced 5min ago, now progress at 10% -> stays READ and keeps finish date")
+        void keepReadStatus_WhenGoingBackInFinishedBook() {
             Instant sentTime = Instant.now().minusSeconds(300); // 5 minutes ago
             Instant modifiedTime = sentTime.minusSeconds(60);
 
             UserBookProgressEntity existingProgress = new UserBookProgressEntity();
             existingProgress.setUser(testUserEntity);
             existingProgress.setBook(testBook);
+            Instant finishedAt = Instant.parse("2025-01-15T10:00:00Z");
             existingProgress.setReadStatus(ReadStatus.READ);
+            existingProgress.setDateFinished(finishedAt);
             existingProgress.setReadStatusModifiedTime(modifiedTime);
             existingProgress.setKoboStatusSentTime(sentTime);
 
             KoboReadingState readingState = KoboReadingState.builder()
                     .entitlementId("100")
                     .currentBookmark(KoboReadingState.CurrentBookmark.builder()
-                            .progressPercent(10) // Starting to re-read
+                            .progressPercent(10) // Going back through a finished book
                             .build())
                     .build();
 
@@ -411,8 +413,10 @@ class KoboStatusSyncProtectionTest {
 
             service.saveReadingState(List.of(readingState));
 
-            assertEquals(ReadStatus.READING, captor.getValue().getReadStatus(),
-                "Re-reading should update status after sync completed and buffer expired");
+            assertEquals(ReadStatus.READ, captor.getValue().getReadStatus(),
+                "A finished book should stay READ; only a manual status change can undo it");
+            assertEquals(finishedAt, captor.getValue().getDateFinished(),
+                "The finish date should be preserved");
         }
     }
 

@@ -160,10 +160,17 @@ public class KoreaderService {
     }
 
     private void updateReadStatus(UserBookProgressEntity userProgress, double progressFraction) {
+        // A finished book stays READ (and keeps its finish date) when the reader moves back through it;
+        // only an explicit manual status change can undo it.
+        if (userProgress.getReadStatus() == ReadStatus.READ) {
+            return;
+        }
         double progressPercent = progressFraction * 100.0;
         if (progressPercent >= 99.5) {
             userProgress.setReadStatus(ReadStatus.READ);
-            userProgress.setDateFinished(Instant.now());
+            if (userProgress.getDateFinished() == null) {
+                userProgress.setDateFinished(Instant.now());
+            }
         } else if (progressPercent >= 0.25) {
             userProgress.setReadStatus(ReadStatus.READING);
         } else {

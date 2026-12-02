@@ -200,6 +200,73 @@ class ReadingProgressServiceTest {
         assertEquals(100f, progress.getEpubProgressPercent());
     }
 
+    private UserBookProgressEntity runEpubProgressUpdate(UserBookProgressEntity progress, float percentage) {
+        long bookId = 1L;
+        BookEntity book = new BookEntity();
+        book.setId(bookId);
+        BookFileEntity primaryFile = new BookFileEntity();
+        primaryFile.setId(1L);
+        primaryFile.setBook(book);
+        primaryFile.setBookType(BookFileType.EPUB);
+        book.setBookFiles(List.of(primaryFile));
+
+        BookLoreUser user = mock(BookLoreUser.class);
+        when(user.getId()).thenReturn(2L);
+        when(authenticationService.getAuthenticatedUser()).thenReturn(user);
+        when(bookRepository.findByIdWithBookFiles(bookId)).thenReturn(Optional.of(book));
+
+        BookLoreUserEntity userEntity = new BookLoreUserEntity();
+        userEntity.setId(2L);
+        when(userRepository.findById(2L)).thenReturn(Optional.of(userEntity));
+        when(userBookProgressRepository.findByUserIdAndBookId(2L, bookId)).thenReturn(Optional.of(progress));
+        when(userBookFileProgressRepository.findByUserIdAndBookFileId(2L, 1L)).thenReturn(Optional.empty());
+
+        ReadProgressRequest req = new ReadProgressRequest();
+        req.setBookId(bookId);
+        req.setEpubProgress(EpubProgress.builder().cfi("cfi").percentage(percentage).build());
+
+        readingProgressService.updateReadProgress(req);
+        return progress;
+    }
+
+    @Test
+    void updateReadProgress_reachingEnd_setsReadStatusAndDateFinished() {
+        UserBookProgressEntity progress = new UserBookProgressEntity();
+        progress.setReadStatus(ReadStatus.READING);
+
+        runEpubProgressUpdate(progress, 100f);
+
+        assertEquals(ReadStatus.READ, progress.getReadStatus());
+        assertNotNull(progress.getDateFinished());
+    }
+
+    @Test
+    void updateReadProgress_goingBackInReadBook_keepsReadStatusAndDateFinished() {
+        Instant finishedAt = Instant.parse("2025-01-15T10:00:00Z");
+        UserBookProgressEntity progress = new UserBookProgressEntity();
+        progress.setReadStatus(ReadStatus.READ);
+        progress.setDateFinished(finishedAt);
+
+        runEpubProgressUpdate(progress, 50f);
+
+        assertEquals(ReadStatus.READ, progress.getReadStatus());
+        assertEquals(finishedAt, progress.getDateFinished());
+        assertEquals(50f, progress.getEpubProgressPercent());
+    }
+
+    @Test
+    void updateReadProgress_reachingEndAgain_doesNotOverwriteDateFinished() {
+        Instant finishedAt = Instant.parse("2025-01-15T10:00:00Z");
+        UserBookProgressEntity progress = new UserBookProgressEntity();
+        progress.setReadStatus(ReadStatus.READ);
+        progress.setDateFinished(finishedAt);
+
+        runEpubProgressUpdate(progress, 100f);
+
+        assertEquals(ReadStatus.READ, progress.getReadStatus());
+        assertEquals(finishedAt, progress.getDateFinished());
+    }
+
     @Test
     void updateReadProgress_pdf_shouldSaveProgress() {
         long bookId = 1L;

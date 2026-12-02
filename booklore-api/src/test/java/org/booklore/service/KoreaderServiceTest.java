@@ -259,6 +259,30 @@ class KoreaderServiceTest {
     }
 
     @Test
+    void saveProgress_goingBackInReadBook_keepsReadStatusAndDateFinished() {
+        when(details.isSyncEnabled()).thenReturn(true);
+        var book = new BookEntity();
+        book.setId(9L);
+        when(bookRepo.findByCurrentHash("h")).thenReturn(Optional.of(book));
+        var user = new BookLoreUserEntity();
+        user.setId(42L);
+        when(userRepo.findById(42L)).thenReturn(Optional.of(user));
+        Instant finishedAt = Instant.parse("2025-01-15T10:00:00Z");
+        var existing = new UserBookProgressEntity();
+        existing.setReadStatus(ReadStatus.READ);
+        existing.setDateFinished(finishedAt);
+        when(progressRepo.findByUserIdAndBookId(42L, 9L)).thenReturn(Optional.of(existing));
+
+        var dto = KoreaderProgress.builder()
+                .document("h").progress("z").percentage(0.5F).device("d").device_id("id").build();
+        service.saveProgress("h", dto);
+
+        assertEquals(ReadStatus.READ, existing.getReadStatus());
+        assertEquals(finishedAt, existing.getDateFinished());
+        assertEquals(0.5F, existing.getKoreaderProgressPercent());
+    }
+
+    @Test
     void saveProgress_syncDisabled() {
         when(details.isSyncEnabled()).thenReturn(false);
         var dto = KoreaderProgress.builder().document("h").build();

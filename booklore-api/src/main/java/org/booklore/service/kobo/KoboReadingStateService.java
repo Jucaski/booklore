@@ -502,6 +502,12 @@ public class KoboReadingStateService {
             return;
         }
 
+        // A finished book stays READ (and keeps its finish date) when the reader moves back through it;
+        // only an explicit manual status change can undo it.
+        if (userProgress.getReadStatus() == ReadStatus.READ) {
+            return;
+        }
+
         double koboProgressPercent = userProgress.getKoboProgressPercent();
 
         ReadStatus derivedStatus = deriveStatusFromProgress(koboProgressPercent);
