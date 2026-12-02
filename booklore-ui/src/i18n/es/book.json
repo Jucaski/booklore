@@ -843,5 +843,21 @@
       "mergeFailedDetail": "No se pudo fusionar este grupo.",
       "mergePartialDetail": "{{ success }} fusionados, {{ failed }} fallidos."
     }
+  },
+  "highlights": {
+    "loading": "Cargando subrayados...",
+    "emptyTitle": "Aún no hay subrayados para este libro",
+    "emptySubtitle": "Subraya texto mientras lees este libro y aparecerá aquí",
+    "unknownChapter": "Capítulo desconocido",
+    "deleteTooltip": "Eliminar subrayado",
+    "confirm": {
+      "deleteMessage": "¿Seguro que quieres eliminar este subrayado?",
+      "deleteHeader": "Confirmar eliminación"
+    },
+    "toast": {
+      "loadFailedDetail": "No se pudieron cargar los subrayados de este libro.",
+      "deleteSuccessDetail": "Subrayado eliminado correctamente.",
+      "deleteFailedDetail": "No se pudo eliminar el subrayado."
+    }
   }
 }

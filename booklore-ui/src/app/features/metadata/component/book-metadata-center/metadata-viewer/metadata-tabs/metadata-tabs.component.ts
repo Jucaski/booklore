@@ -6,6 +6,7 @@ import {InfiniteScrollDirective} from 'ngx-infinite-scroll';
 import {BookCardLiteComponent} from '../../../../../book/components/book-card-lite/book-card-lite-component';
 import {BookReviewsComponent} from '../../../../../book/components/book-reviews/book-reviews.component';
 import {BookNotesComponent} from '../../../../../book/components/book-notes/book-notes-component';
+import {BookHighlightsComponent} from '../../../../../book/components/book-highlights/book-highlights-component';
 import {BookReadingSessionsComponent} from '../../book-reading-sessions/book-reading-sessions.component';
 import {Button} from 'primeng/button';
 import {Tooltip} from 'primeng/tooltip';
@@ -60,6 +61,7 @@ export interface DeleteSupplementaryFileEvent {
     BookCardLiteComponent,
     BookReviewsComponent,
     BookNotesComponent,
+    BookHighlightsComponent,
     BookReadingSessionsComponent,
     Button,
     Tooltip,

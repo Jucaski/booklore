@@ -819,5 +819,21 @@
       "deleteHeader": "Conferma eliminazione",
       "deleteMessage": "Questo eliminerà permanentemente {{ count }} libro/i e i relativi file dal disco. Questa azione non può essere annullata."
     }
+  },
+  "highlights": {
+    "loading": "Loading highlights...",
+    "emptyTitle": "No highlights yet for this book",
+    "emptySubtitle": "Highlight text while reading this book and it will show up here",
+    "unknownChapter": "Unknown chapter",
+    "deleteTooltip": "Delete highlight",
+    "confirm": {
+      "deleteMessage": "Are you sure you want to delete this highlight?",
+      "deleteHeader": "Confirm Deletion"
+    },
+    "toast": {
+      "loadFailedDetail": "Failed to load highlights for this book.",
+      "deleteSuccessDetail": "Highlight deleted successfully.",
+      "deleteFailedDetail": "Failed to delete highlight."
+    }
   }
 }

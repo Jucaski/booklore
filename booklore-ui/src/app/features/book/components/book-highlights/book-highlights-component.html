@@ -1,0 +1,64 @@
+<ng-container *transloco="let t; prefix: 'book.highlights'">
+<div class="book-highlights-container">
+  <div class="highlights-content">
+    @if (loading) {
+      <div class="loading-state">
+        <p-progressSpinner/>
+        <span class="loading-text">{{ t('loading') }}</span>
+      </div>
+    } @else if (highlights.length === 0) {
+      <div class="empty-state">
+        <i class="pi pi-bookmark-fill empty-state-icon"></i>
+        <p class="empty-state-title">{{ t('emptyTitle') }}</p>
+        <p class="empty-state-subtitle">{{ t('emptySubtitle') }}</p>
+      </div>
+    } @else {
+      <div class="highlights-scroll-container">
+        <div class="highlights-horizontal-list">
+          @for (highlight of highlights; track highlight.id) {
+            <div class="highlight-card" [style.--highlight-color]="getColor(highlight)">
+              <div class="highlight-header">
+                <div class="highlight-title-group">
+                  <h4 class="highlight-chapter">
+                    <i class="pi pi-book"></i>
+                    {{ highlight.chapterTitle || t('unknownChapter') }}
+                  </h4>
+                  <div class="highlight-meta">
+                    <i class="pi pi-clock highlight-meta-icon"></i>
+                    <span class="highlight-meta-text">{{ formatDate(highlight.createdAt) }}</span>
+                  </div>
+                </div>
+
+                <div class="highlight-actions">
+                  <p-button
+                    icon="pi pi-trash"
+                    size="small"
+                    severity="danger"
+                    text
+                    (onClick)="deleteHighlight(highlight)"
+                    [pTooltip]="t('deleteTooltip')"
+                    tooltipPosition="top"
+                    class="action-btn-hover">
+                  </p-button>
+                </div>
+              </div>
+
+              <div class="highlight-content-area">
+                <blockquote class="highlight-text" [class]="'style-' + (highlight.style || 'highlight')">{{ highlight.text }}</blockquote>
+                @if (highlight.note) {
+                  <div class="highlight-note">
+                    <i class="pi pi-pen-to-square"></i>
+                    <span>{{ highlight.note }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <p-confirmDialog key="deleteHighlight"></p-confirmDialog>
+</div>
+</ng-container>
