@@ -50,6 +50,10 @@ export class PdfReaderComponent implements OnInit, OnDestroy {
   private annotationSaveSubject = new Subject<void>();
   private annotationSaveSubscription!: Subscription;
   private annotationsLoaded = false;
+  // Set by a real edit (add, change, delete) since the last save. Only then is
+  // the list sent, so an empty list is saved after deleting the last
+  // annotation but never because the viewer was not ready or already closed.
+  private annotationsDirty = false;
 
   private bookService = inject(BookService);
   private userService = inject(UserService);
@@ -167,6 +171,7 @@ export class PdfReaderComponent implements OnInit, OnDestroy {
 
   onAnnotationEditorEvent(): void {
     if (this.annotationsLoaded) {
+      this.annotationsDirty = true;
       this.annotationSaveSubject.next();
     }
   }
@@ -212,14 +217,25 @@ export class PdfReaderComponent implements OnInit, OnDestroy {
   }
 
   private persistAnnotations(): void {
-    if (!this.annotationsLoaded || !this.bookId) {
+    if (!this.annotationsLoaded || !this.bookId || !this.annotationsDirty) {
       return;
     }
-    const serialized = this.pdfViewerService.getSerializedAnnotations();
-    if (serialized && serialized.length > 0) {
-      const cleaned = serialized.map(({id, ...rest}: any) => rest);
-      const data = JSON.stringify(cleaned);
-      this.pdfAnnotationService.saveAnnotations(this.bookId, data).subscribe();
+    let serialized: any[] | null | undefined;
+    try {
+      serialized = this.pdfViewerService.getSerializedAnnotations();
+    } catch {
+      return;
     }
+    // undefined: the viewer is gone, so nothing is known about the annotations.
+    // null: the viewer has none left (the last one was deleted) -> save [].
+    if (serialized === undefined) {
+      return;
+    }
+    this.annotationsDirty = false;
+    const cleaned = (serialized ?? []).map(({id, ...rest}: any) => rest);
+    const data = JSON.stringify(cleaned);
+    this.pdfAnnotationService.saveAnnotations(this.bookId, data).subscribe({
+      error: () => this.annotationsDirty = true
+    });
   }
 }
