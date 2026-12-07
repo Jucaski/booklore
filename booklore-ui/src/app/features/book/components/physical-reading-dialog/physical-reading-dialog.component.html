@@ -1,0 +1,98 @@
+<ng-container *transloco="let t; prefix: 'book.physicalReading'">
+<div class="physical-reading">
+  <div class="panel-header">
+    <div class="header-icon-wrapper">
+      <i class="pi header-icon" [class.pi-stopwatch]="mode === 'timer'" [class.pi-history]="mode === 'log'"></i>
+    </div>
+    <div class="header-text">
+      <h2 class="panel-title">{{ mode === 'timer' ? t('timerTitle') : t('logTitle') }}</h2>
+      <p class="panel-description">{{ book.metadata?.title }}</p>
+    </div>
+    <p-button icon="pi pi-times" (click)="close()" severity="secondary" [text]="true" [rounded]="true" class="close-button"/>
+  </div>
+
+  <div class="body">
+    @if (mode === 'timer') {
+      @if (otherSession; as other) {
+        <p class="notice">
+          <i class="pi pi-info-circle"></i>
+          {{ t('otherSessionActive', {title: other.bookTitle}) }}
+        </p>
+      } @else if (!ownSession) {
+        <div class="clock idle">00:00</div>
+        <div class="page-field">
+          <label for="startPage">{{ t('startPageLabel') }}</label>
+          <p-inputnumber inputId="startPage" [(ngModel)]="startPage" [min]="0" [max]="pageCount ?? undefined" [useGrouping]="false" [showButtons]="true"/>
+          @if (pageCount) {
+            <small>{{ t('ofPages', {count: pageCount}) }} · {{ percentFor(startPage) }}%</small>
+          }
+        </div>
+        <div class="actions">
+          <p-button [label]="t('startButton')" icon="pi pi-play" severity="success" (onClick)="start()" [disabled]="!isValidPage(startPage)"/>
+        </div>
+      } @else if (!stopping) {
+        <div class="clock" [class.paused]="!running">{{ clock$ | async }}</div>
+        <p class="status">
+          {{ running ? t('statusRunning') : t('statusPaused') }} · {{ t('fromPage', {page: ownSession.startPage}) }}
+        </p>
+        <div class="actions">
+          @if (running) {
+            <p-button [label]="t('pauseButton')" icon="pi pi-pause" severity="secondary" [outlined]="true" (onClick)="pause()"/>
+          } @else {
+            <p-button [label]="t('resumeButton')" icon="pi pi-play" severity="secondary" [outlined]="true" (onClick)="resume()"/>
+          }
+          <p-button [label]="t('stopButton')" icon="pi pi-stop" severity="danger" (onClick)="stop()"/>
+        </div>
+        <small class="hint">{{ t('closeHint') }}</small>
+      } @else {
+        <div class="clock paused">{{ clock$ | async }}</div>
+        <div class="page-field">
+          <label for="endPage">{{ t('endPageLabel') }}</label>
+          <p-inputnumber inputId="endPage" [(ngModel)]="endPage" [min]="0" [max]="pageCount ?? undefined" [useGrouping]="false" [showButtons]="true" (keydown.enter)="finish()"/>
+          @if (pageCount && endPage != null) {
+            <small>
+              {{ t('ofPages', {count: pageCount}) }} · {{ percentFor(endPage) }}%
+              @if (endPage - ownSession.startPage > 0) { · {{ t('pagesRead', {count: endPage - ownSession.startPage}) }} }
+            </small>
+          }
+        </div>
+        <div class="actions">
+          <p-button [label]="t('discardButton')" icon="pi pi-trash" severity="danger" [text]="true" (onClick)="discard()"/>
+          <p-button [label]="t('backButton')" severity="secondary" [outlined]="true" (onClick)="backToTimer()"/>
+          <p-button [label]="t('saveButton')" icon="pi pi-check" severity="success" (onClick)="finish()" [disabled]="!isValidPage(endPage)" [loading]="saving"/>
+        </div>
+      }
+    } @else {
+      <div class="log-grid">
+        <div class="page-field">
+          <label for="logDate">{{ t('logDateLabel') }}</label>
+          <p-datepicker inputId="logDate" [(ngModel)]="logDate" [showTime]="true" hourFormat="24" [maxDate]="today" appendTo="body"/>
+        </div>
+        <div class="page-field">
+          <label>{{ t('logDurationLabel') }}</label>
+          <div class="duration-row">
+            <p-inputnumber [(ngModel)]="logHours" [min]="0" [max]="24" [showButtons]="true" [suffix]="' h'"/>
+            <p-inputnumber [(ngModel)]="logMinutes" [min]="0" [max]="59" [showButtons]="true" [suffix]="' min'"/>
+          </div>
+        </div>
+        <div class="page-field">
+          <label for="logStartPage">{{ t('startPageLabel') }}</label>
+          <p-inputnumber inputId="logStartPage" [(ngModel)]="startPage" [min]="0" [max]="pageCount ?? undefined" [useGrouping]="false" [showButtons]="true"/>
+        </div>
+        <div class="page-field">
+          <label for="logEndPage">{{ t('endPageLabel') }}</label>
+          <p-inputnumber inputId="logEndPage" [(ngModel)]="endPage" [min]="0" [max]="pageCount ?? undefined" [useGrouping]="false" [showButtons]="true"/>
+          @if (pageCount && endPage != null) {
+            <small>{{ t('ofPages', {count: pageCount}) }} · {{ percentFor(endPage) }}%</small>
+          }
+        </div>
+      </div>
+      <small class="hint">{{ t('logHint') }}</small>
+      <div class="actions">
+        <p-button [label]="t('cancelButton')" severity="secondary" [outlined]="true" (onClick)="close()"/>
+        <p-button [label]="t('saveButton')" icon="pi pi-check" severity="success" (onClick)="logSession()" [disabled]="!canLog()" [loading]="saving"/>
+      </div>
+    }
+  </div>
+</div>
+</ng-container>

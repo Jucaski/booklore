@@ -18,7 +18,8 @@
     "headerProgressDelta": "",
     "headerLocation": "",
     "page": "",
-    "audio": ""
+    "audio": "",
+    "physical": "Physical"
   },
   "editor": {
     "ebookCover": "",
@@ -375,7 +376,10 @@
       "deleteBookMessage": "",
       "deleteBookAllFilesMessage": "",
       "deleteEverythingBtn": ""
-    }
+    },
+    "physicalStartReading": "Start reading",
+    "physicalReadingActive": "Reading · {{ time }}",
+    "physicalLogSession": "Log a past session"
   },
   "sidecar": {
     "title": "",

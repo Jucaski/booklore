@@ -43,6 +43,7 @@ export interface Book extends FileInfo {
   epubProgress?: EpubProgress;
   pdfProgress?: PdfProgress;
   cbxProgress?: CbxProgress;
+  physicalProgress?: PhysicalProgress;
   audiobookProgress?: AudiobookProgress;
   koreaderProgress?: KoReaderProgress;
   koboProgress?: KoboProgress;
@@ -71,6 +72,11 @@ export interface PdfProgress {
 }
 
 export interface CbxProgress {
+  page: number;
+  percentage: number;
+}
+
+export interface PhysicalProgress {
   page: number;
   percentage: number;
 }
@@ -404,6 +410,10 @@ export interface CreatePhysicalBookRequest {
   language?: string;
   pageCount?: number;
   categories?: string[];
+  subtitle?: string;
+  seriesName?: string;
+  seriesNumber?: number;
+  thumbnailUrl?: string;
 }
 
 export interface BookStatusUpdateResponse {

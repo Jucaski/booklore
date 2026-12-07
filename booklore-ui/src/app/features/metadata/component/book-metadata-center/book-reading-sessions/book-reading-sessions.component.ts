@@ -1,4 +1,7 @@
-import {Component, inject, Input, OnInit, OnChanges, SimpleChanges} from '@angular/core';
+import {Component, DestroyRef, inject, Input, OnInit, OnChanges, SimpleChanges} from '@angular/core';
+import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
+import {filter} from 'rxjs/operators';
+import {PhysicalReadingTimerService} from '../../../../../shared/service/physical-reading-timer.service';
 import {CommonModule} from '@angular/common';
 import {ReadingSessionApiService, ReadingSessionResponse} from '../../../../../shared/service/reading-session-api.service';
 import {TableModule} from 'primeng/table';
@@ -16,6 +19,8 @@ export class BookReadingSessionsComponent implements OnInit, OnChanges {
 
   private readonly readingSessionService = inject(ReadingSessionApiService);
   private readonly t = inject(TranslocoService);
+  private readonly physicalTimer = inject(PhysicalReadingTimerService);
+  private readonly destroyRef = inject(DestroyRef);
 
   sessions: ReadingSessionResponse[] = [];
   rows = 5;
@@ -27,6 +32,9 @@ export class BookReadingSessionsComponent implements OnInit, OnChanges {
 
   ngOnInit() {
     this.loadSessions();
+    this.physicalTimer.sessionSaved$
+      .pipe(filter(bookId => bookId === this.bookId), takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.loadSessions());
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -63,6 +71,10 @@ export class BookReadingSessionsComponent implements OnInit, OnChanges {
   }
 
   calculateActualDuration(session: ReadingSessionResponse): number {
+    // Physical sessions can be paused: the stored duration is the time actually spent reading.
+    if (!session.bookType) {
+      return session.durationSeconds;
+    }
     const startTime = new Date(session.startTime).getTime();
     const endTime = new Date(session.endTime).getTime();
     return Math.floor((endTime - startTime) / 1000);
@@ -99,7 +111,8 @@ export class BookReadingSessionsComponent implements OnInit, OnChanges {
     });
   }
 
-  getBookTypeIcon(bookType: string): string {
+  getBookTypeIcon(bookType: string | null): string {
+    if (!bookType) return 'pi pi-book';
     const iconMap: Record<string, string> = {
       'PDF': 'pi pi-file-pdf',
       'EPUB': 'pi pi-book',
@@ -115,7 +128,8 @@ export class BookReadingSessionsComponent implements OnInit, OnChanges {
     return iconMap[bookType] || 'pi pi-file';
   }
 
-  formatBookType(bookType: string): string {
+  formatBookType(bookType: string | null): string {
+    if (!bookType) return this.t.translate('metadata.readingSessions.physical');
     if (bookType === 'AUDIOBOOK') return this.t.translate('metadata.readingSessions.audio');
     return bookType;
   }

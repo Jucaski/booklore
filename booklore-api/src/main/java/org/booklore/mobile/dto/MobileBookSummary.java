@@ -28,4 +28,6 @@ public class MobileBookSummary {
     private Instant lastReadTime;
     private Float readProgress;
     private String primaryFileType;
+    /** A paper book: no files, progress is tracked by page with the reading timer. */
+    private Boolean isPhysical;
 }

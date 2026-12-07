@@ -497,6 +497,7 @@ export class ReadingHabitsChartComponent implements OnInit, OnDestroy {
       book.epubProgress?.percentage || 0,
       book.pdfProgress?.percentage || 0,
       book.cbxProgress?.percentage || 0,
+      book.physicalProgress?.percentage || 0,
       book.koreaderProgress?.percentage || 0,
       book.koboProgress?.percentage || 0
     );

@@ -38,11 +38,103 @@
 
     <div class="gradient-divider"></div>
 
+    <div class="form-group highlight-group lookup-group">
+      <label for="lookup" class="form-label">
+        <i class="pi pi-search label-icon"></i>
+        {{ t('lookupLabel') }}
+      </label>
+      <div class="lookup-row">
+        <input
+          id="lookup"
+          type="text"
+          pInputText
+          [(ngModel)]="lookupQuery"
+          (keydown.enter)="searchMetadata()"
+          class="input-full"
+          [placeholder]="t('lookupPlaceholder')"/>
+        <p-button
+          icon="pi pi-search"
+          [label]="t('lookupButton')"
+          (onClick)="searchMetadata()"
+          [disabled]="!canSearch()"
+          [loading]="searching"/>
+      </div>
+      @if (providers.length === 0) {
+        <small class="lookup-hint">{{ t('lookupNoProviders') }}</small>
+      } @else if (!searched) {
+        <small class="lookup-hint">{{ t('lookupHint') }}</small>
+      }
+
+      @if (searched) {
+        @if (results.length > 0) {
+          <div class="lookup-results">
+            @for (result of results; track $index) {
+              <button
+                type="button"
+                class="lookup-result"
+                [class.selected]="result === selectedResult"
+                (click)="applyResult(result)">
+                <div class="result-cover">
+                  @if (result.thumbnailUrl) {
+                    <img [src]="result.thumbnailUrl" [alt]="result.title" loading="lazy"/>
+                  } @else {
+                    <i class="pi pi-book"></i>
+                  }
+                </div>
+                <div class="result-info">
+                  <span class="result-title">{{ result.title }}</span>
+                  <span class="result-meta">{{ result.authors?.join(', ') }}</span>
+                  <span class="result-meta">
+                    {{ resultYear(result) }}@if (result.pageCount) { · {{ t('lookupPages', {count: result.pageCount}) }} }
+                  </span>
+                  @if (result.provider) {
+                    <span class="result-provider">{{ result.provider }}</span>
+                  }
+                </div>
+              </button>
+            }
+          </div>
+        } @else if (!searching) {
+          <small class="lookup-hint">{{ t('lookupNoResults') }}</small>
+        }
+      }
+    </div>
+
+    <div class="gradient-divider"></div>
+
+    <div class="form-row cover-row">
+      <div class="cover-preview">
+        @if (thumbnailUrl && !coverLoadFailed) {
+          <img [src]="thumbnailUrl" alt="" (error)="coverLoadFailed = true"/>
+        } @else {
+          <i class="pi pi-image"></i>
+        }
+      </div>
+      <div class="form-group highlight-group flex-1">
+        <label for="thumbnailUrl" class="form-label">
+          <i class="pi pi-image label-icon"></i>
+          {{ t('coverLabel') }}
+        </label>
+        <input
+          id="thumbnailUrl"
+          type="text"
+          pInputText
+          [ngModel]="thumbnailUrl"
+          (ngModelChange)="setThumbnailUrl($event)"
+          class="input-full"
+          [placeholder]="t('coverPlaceholder')"/>
+        <small class="lookup-hint">{{ t('coverHint') }}</small>
+      </div>
+    </div>
+
+    <div class="gradient-divider"></div>
+
     <div class="form-row">
       <div class="form-group highlight-group flex-2">
         <label for="title" class="form-label">
           <i class="pi pi-tag label-icon"></i>
           {{ t('titleLabel') }}
+          <span class="required-indicator">*</span>
         </label>
         <div class="input-wrapper">
           <input
@@ -69,6 +161,42 @@
             [(ngModel)]="isbn"
             class="input-full"
             [placeholder]="t('isbnPlaceholder')"/>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group highlight-group flex-2">
+        <label for="subtitle" class="form-label">
+          <i class="pi pi-tag label-icon"></i>
+          {{ t('subtitleLabel') }}
+        </label>
+        <input
+          id="subtitle"
+          type="text"
+          pInputText
+          [(ngModel)]="subtitle"
+          class="input-full"/>
+      </div>
+      <div class="form-group highlight-group flex-1">
+        <label for="seriesName" class="form-label">
+          <i class="pi pi-list label-icon"></i>
+          {{ t('seriesLabel') }}
+        </label>
+        <div class="series-row">
+          <input
+            id="seriesName"
+            type="text"
+            pInputText
+            [(ngModel)]="seriesName"
+            class="input-full"/>
+          <p-inputnumber
+            [(ngModel)]="seriesNumber"
+            [useGrouping]="false"
+            [minFractionDigits]="0"
+            [maxFractionDigits]="2"
+            placeholder="#"
+            class="series-number"/>
         </div>
       </div>
     </div>
@@ -165,6 +293,7 @@
         <label for="pageCount" class="form-label">
           <i class="pi pi-file label-icon"></i>
           {{ t('pageCountLabel') }}
+          <span class="required-indicator">*</span>
         </label>
         <p-inputnumber
           id="pageCount"
@@ -209,10 +338,15 @@
           <i class="pi pi-exclamation-circle"></i>
           <span>{{ t('validationLibraryRequired') }}</span>
         </div>
-      } @else if (!title.trim() && !isbn.trim()) {
+      } @else if (!title.trim()) {
         <div class="validation-message error">
           <i class="pi pi-exclamation-circle"></i>
-          <span>{{ t('validationTitleOrIsbn') }}</span>
+          <span>{{ t('validationTitleRequired') }}</span>
+        </div>
+      } @else if (!pageCount || pageCount <= 0) {
+        <div class="validation-message error">
+          <i class="pi pi-exclamation-circle"></i>
+          <span>{{ t('validationPageCountRequired') }}</span>
         </div>
       } @else {
         <div class="validation-message success">

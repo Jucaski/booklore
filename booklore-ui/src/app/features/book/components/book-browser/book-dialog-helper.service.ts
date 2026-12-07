@@ -17,6 +17,7 @@ import {Book} from '../../model/book.model';
 import {AdditionalFileUploaderComponent} from '../additional-file-uploader/additional-file-uploader.component';
 import {BookFileAttacherComponent} from '../book-file-attacher/book-file-attacher.component';
 import {AddPhysicalBookDialogComponent} from '../add-physical-book-dialog/add-physical-book-dialog.component';
+import {PhysicalReadingDialogComponent, PhysicalReadingDialogMode} from '../physical-reading-dialog/physical-reading-dialog.component';
 import {DuplicateMergerComponent} from '../duplicate-merger/duplicate-merger.component';
 
 @Injectable({providedIn: 'root'})
@@ -183,6 +184,14 @@ export class BookDialogHelperService {
       data: {
         libraryId: libraryId,
       },
+    });
+  }
+
+  openPhysicalReadingDialog(book: Book, mode: PhysicalReadingDialogMode = 'timer'): DynamicDialogRef | null {
+    return this.openDialog(PhysicalReadingDialogComponent, {
+      showHeader: false,
+      styleClass: `${DialogSize.SM} ${DialogStyle.MINIMAL}`,
+      data: {book, mode},
     });
   }
 }

@@ -18,7 +18,8 @@
     "headerProgressDelta": "Promjena napretka",
     "headerLocation": "Lokacija",
     "page": "Stranica",
-    "audio": "Audio"
+    "audio": "Audio",
+    "physical": "Physical"
   },
   "editor": {
     "ebookCover": "Naslovnica e-knjige",
@@ -375,7 +376,10 @@
       "deleteBookMessage": "Jeste li sigurni da želite obrisati \"{{ title }}\"?\n\nOvo će trajno ukloniti zapis knjige iz vaše knjižnice.\n\nOva radnja se ne može poništiti.",
       "deleteBookAllFilesMessage": "Jeste li sigurni da želite obrisati \"{{ title }}\"?\n\nOvo će trajno ukloniti zapis knjige I sve povezane datoteke iz vašeg datotečnog sustava.\n\nOva radnja se ne može poništiti.",
       "deleteEverythingBtn": "Obriši sve"
-    }
+    },
+    "physicalStartReading": "Start reading",
+    "physicalReadingActive": "Reading · {{ time }}",
+    "physicalLogSession": "Log a past session"
   },
   "sidecar": {
     "title": "Prateći metapodaci",

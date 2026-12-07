@@ -8,7 +8,8 @@ export interface ReadingSessionResponse {
   id: number;
   bookId: number;
   bookTitle: string;
-  bookType: BookType;
+  /** Null for physical books. */
+  bookType: BookType | null;
   startTime: string;
   endTime: string;
   durationSeconds: number;
@@ -32,7 +33,8 @@ export interface PageableResponse<T> {
 
 export interface CreateReadingSessionDto {
   bookId: number;
-  bookType: BookType;
+  /** Null for physical books. */
+  bookType: BookType | null;
   startTime: string;
   endTime: string;
   durationSeconds: number;

@@ -354,6 +354,7 @@ export class SeriesPageComponent implements OnDestroy, AfterViewChecked {
         progressPercent = target.epubProgress?.percentage
           ?? target.pdfProgress?.percentage
           ?? target.cbxProgress?.percentage
+          ?? target.physicalProgress?.percentage
           ?? target.audiobookProgress?.percentage
           ?? target.koreaderProgress?.percentage
           ?? target.koboProgress?.percentage
@@ -557,6 +558,7 @@ export class SeriesPageComponent implements OnDestroy, AfterViewChecked {
     const progress = book.epubProgress?.percentage
       ?? book.pdfProgress?.percentage
       ?? book.cbxProgress?.percentage
+      ?? book.physicalProgress?.percentage
       ?? book.audiobookProgress?.percentage
       ?? book.koreaderProgress?.percentage
       ?? book.koboProgress?.percentage;

@@ -18,7 +18,8 @@
     "headerProgressDelta": "Zmiana postępu",
     "headerLocation": "Lokalizacja",
     "page": "Strona",
-    "audio": "Audio"
+    "audio": "Audio",
+    "physical": "Physical"
   },
   "editor": {
     "ebookCover": "Okładka e-booka",
@@ -375,7 +376,10 @@
       "deleteBookMessage": "Czy na pewno chcesz usunąć \"{{ title }}\"?\n\nSpowoduje to trwałe usunięcie rekordu książki z Twojej biblioteki.\n\nTej operacji nie można cofnąć.",
       "deleteBookAllFilesMessage": "Czy na pewno chcesz usunąć \"{{ title }}\"?\n\nSpowoduje to trwałe usunięcie rekordu książki ORAZ wszystkich powiązanych plików z systemu plików.\n\nTej operacji nie można cofnąć.",
       "deleteEverythingBtn": "Usuń wszystko"
-    }
+    },
+    "physicalStartReading": "Start reading",
+    "physicalReadingActive": "Reading · {{ time }}",
+    "physicalLogSession": "Log a past session"
   },
   "sidecar": {
     "title": "Metadane Sidecar",

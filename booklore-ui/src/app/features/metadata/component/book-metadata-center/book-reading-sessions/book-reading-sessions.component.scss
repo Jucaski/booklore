@@ -56,6 +56,10 @@
     font-size: 0.8rem;
   }
 
+  &.book-type-physical {
+    color: var(--book-type-physical-color);
+  }
+
   &.book-type-pdf {
     color: var(--book-type-pdf-color);
     background-color: rgba(220, 38, 38, 0.1);

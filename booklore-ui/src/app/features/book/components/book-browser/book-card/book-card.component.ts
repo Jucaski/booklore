@@ -157,6 +157,7 @@ export class BookCardComponent implements OnInit, OnChanges, OnDestroy {
     this._progressPercentage = this.book.epubProgress?.percentage
       ?? this.book.pdfProgress?.percentage
       ?? this.book.cbxProgress?.percentage
+      ?? this.book.physicalProgress?.percentage
       ?? null;
 
     this._koProgressPercentage = this.book.koreaderProgress?.percentage ?? null;

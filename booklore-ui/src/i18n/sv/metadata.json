@@ -18,7 +18,8 @@
     "headerProgressDelta": "Framstegsdelta",
     "headerLocation": "Position",
     "page": "Sida",
-    "audio": "Ljud"
+    "audio": "Ljud",
+    "physical": "Physical"
   },
   "editor": {
     "ebookCover": "E-boksomslag",
@@ -375,7 +376,10 @@
       "deleteBookMessage": "Är du säker på att du vill radera \"{{ title }}\"?\n\nDetta tar permanent bort bokregistret från ditt bibliotek.\n\nDenna åtgärd kan inte ångras.",
       "deleteBookAllFilesMessage": "Är du säker på att du vill radera \"{{ title }}\"?\n\nDetta tar permanent bort bokregistret OCH alla associerade filer från ditt filsystem.\n\nDenna åtgärd kan inte ångras.",
       "deleteEverythingBtn": "Radera allt"
-    }
+    },
+    "physicalStartReading": "Start reading",
+    "physicalReadingActive": "Reading · {{ time }}",
+    "physicalLogSession": "Log a past session"
   },
   "sidecar": {
     "title": "Sidecar-metadata",

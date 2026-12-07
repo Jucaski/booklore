@@ -140,7 +140,6 @@ public class MobileBookService {
 
         Specification<BookEntity> spec = MobileBookSpecification.combine(
                 MobileBookSpecification.notDeleted(),
-                MobileBookSpecification.hasDigitalFile(),
                 MobileBookSpecification.inLibraries(accessibleLibraryIds),
                 MobileBookSpecification.searchText(query)
         );
@@ -159,7 +158,6 @@ public class MobileBookService {
 
         Specification<BookEntity> spec = MobileBookSpecification.combine(
                 MobileBookSpecification.notDeleted(),
-                MobileBookSpecification.hasDigitalFile(),
                 MobileBookSpecification.inLibraries(accessibleLibraryIds),
                 MobileBookSpecification.inProgress(userId),
                 MobileBookSpecification.hasNonAudiobookFile()
@@ -227,7 +225,6 @@ public class MobileBookService {
 
         Specification<BookEntity> spec = MobileBookSpecification.combine(
                 MobileBookSpecification.notDeleted(),
-                MobileBookSpecification.hasDigitalFile(),
                 MobileBookSpecification.inLibraries(accessibleLibraryIds),
                 MobileBookSpecification.addedWithinDays(30)
         );
@@ -362,7 +359,6 @@ public class MobileBookService {
         String authorQuery = "SELECT a.name, COUNT(DISTINCT b.id) FROM BookEntity b"
                 + " JOIN b.metadata m JOIN m.authors a"
                 + " WHERE (b.deleted IS NULL OR b.deleted = false)"
-                + " AND (b.isPhysical IS NULL OR b.isPhysical = false)"
                 + scopeClause
                 + " GROUP BY a.name ORDER BY COUNT(DISTINCT b.id) DESC";
         var authorQ = entityManager.createQuery(authorQuery, Tuple.class);
@@ -380,7 +376,6 @@ public class MobileBookService {
         String langQuery = "SELECT m.language, COUNT(DISTINCT b.id) FROM BookEntity b"
                 + " JOIN b.metadata m"
                 + " WHERE (b.deleted IS NULL OR b.deleted = false)"
-                + " AND (b.isPhysical IS NULL OR b.isPhysical = false)"
                 + " AND m.language IS NOT NULL AND m.language <> ''"
                 + scopeClause
                 + " GROUP BY m.language ORDER BY COUNT(DISTINCT b.id) DESC";
@@ -547,7 +542,6 @@ public class MobileBookService {
 
         List<Specification<BookEntity>> specs = new ArrayList<>();
         specs.add(MobileBookSpecification.notDeleted());
-        specs.add(MobileBookSpecification.hasDigitalFile());
 
         if (accessibleLibraryIds != null) {
             if (libraryId != null && accessibleLibraryIds.contains(libraryId)) {
@@ -631,7 +625,6 @@ public class MobileBookService {
     private Specification<BookEntity> buildBaseSpecification(Set<Long> accessibleLibraryIds, Long libraryId) {
         List<Specification<BookEntity>> specs = new ArrayList<>();
         specs.add(MobileBookSpecification.notDeleted());
-        specs.add(MobileBookSpecification.hasDigitalFile());
 
         if (accessibleLibraryIds != null) {
             if (libraryId != null && !accessibleLibraryIds.contains(libraryId)) {

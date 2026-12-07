@@ -429,7 +429,21 @@
     "validationTitleOrIsbn": "Se requiere un título o ISBN",
     "validationReady": "Listo para crear",
     "cancelButton": "Cancelar",
-    "addButton": "Agregar libro físico"
+    "addButton": "Agregar libro físico",
+    "lookupLabel": "Buscar por ISBN o título",
+    "lookupPlaceholder": "Escanea o escribe un ISBN, o un título",
+    "lookupButton": "Buscar",
+    "lookupHint": "Elige un resultado para rellenar el formulario, o rellénalo a mano.",
+    "lookupNoProviders": "No hay proveedores de metadatos activados. Rellena el formulario a mano.",
+    "lookupNoResults": "No se encontró nada. Rellena el formulario a mano.",
+    "lookupPages": "{{ count }} páginas",
+    "coverLabel": "URL de la portada",
+    "coverPlaceholder": "https://…",
+    "coverHint": "Opcional. También puedes subir una portada después desde la página del libro.",
+    "subtitleLabel": "Subtítulo",
+    "seriesLabel": "Serie",
+    "validationTitleRequired": "El título es obligatorio",
+    "validationPageCountRequired": "El número de páginas es obligatorio para seguir el progreso"
   },
   "fileUploader": {
     "title": "Subir archivo adicional",
@@ -858,6 +872,37 @@
       "loadFailedDetail": "No se pudieron cargar los subrayados de este libro.",
       "deleteSuccessDetail": "Subrayado eliminado correctamente.",
       "deleteFailedDetail": "No se pudo eliminar el subrayado."
+    }
+  },
+  "physicalReading": {
+    "timerTitle": "Sesión de lectura",
+    "logTitle": "Registrar una sesión pasada",
+    "startPageLabel": "Página inicial",
+    "endPageLabel": "¿En qué página vas?",
+    "ofPages": "de {{ count }}",
+    "pagesRead": "{{ count }} páginas leídas",
+    "fromPage": "desde la página {{ page }}",
+    "startButton": "Empezar",
+    "pauseButton": "Pausar",
+    "resumeButton": "Continuar",
+    "stopButton": "Terminar",
+    "saveButton": "Guardar",
+    "backButton": "Seguir leyendo",
+    "discardButton": "Descartar",
+    "cancelButton": "Cancelar",
+    "statusRunning": "Leyendo",
+    "statusPaused": "En pausa",
+    "closeHint": "Puedes cerrar esta ventana: el temporizador sigue corriendo, incluso si recargas la página.",
+    "otherSessionActive": "Ya estás cronometrando \"{{ title }}\". Termina esa sesión primero.",
+    "logDateLabel": "Empezó a las",
+    "logDurationLabel": "Tiempo leyendo",
+    "logHint": "Para cuando leíste sin el temporizador. Tu página actual solo avanza.",
+    "indicatorLabel": "Sesión de lectura de {{ title }}",
+    "toast": {
+      "savedSummary": "Sesión guardada",
+      "savedDetail": "Se registró tu lectura de \"{{ title }}\".",
+      "errorSummary": "No se pudo guardar la sesión",
+      "errorDetail": "Inténtalo de nuevo. El temporizador se conservó."
     }
   }
 }

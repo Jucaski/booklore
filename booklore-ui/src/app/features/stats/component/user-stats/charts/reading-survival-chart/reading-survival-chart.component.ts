@@ -198,6 +198,7 @@ export class ReadingSurvivalChartComponent implements OnInit, OnDestroy {
     if (book.pdfProgress?.percentage) return book.pdfProgress.percentage;
     if (book.epubProgress?.percentage) return book.epubProgress.percentage;
     if (book.cbxProgress?.percentage) return book.cbxProgress.percentage;
+    if (book.physicalProgress?.percentage) return book.physicalProgress.percentage;
     if (book.koreaderProgress?.percentage) return book.koreaderProgress.percentage;
     if (book.koboProgress?.percentage) return book.koboProgress.percentage;
     return 0;

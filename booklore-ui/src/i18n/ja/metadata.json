@@ -18,7 +18,8 @@
     "headerProgressDelta": "進捗変化",
     "headerLocation": "位置",
     "page": "ページ",
-    "audio": "オーディオ"
+    "audio": "オーディオ",
+    "physical": "Physical"
   },
   "editor": {
     "ebookCover": "電子書籍カバー",
@@ -375,7 +376,10 @@
       "deleteBookMessage": "「{{ title }}」を削除してもよろしいですか？\n\nライブラリからブックレコードが完全に削除されます。\n\nこの操作は元に戻せません。",
       "deleteBookAllFilesMessage": "「{{ title }}」を削除してもよろしいですか？\n\nブックレコードと関連するすべてのファイルがファイルシステムから完全に削除されます。\n\nこの操作は元に戻せません。",
       "deleteEverythingBtn": "すべて削除"
-    }
+    },
+    "physicalStartReading": "Start reading",
+    "physicalReadingActive": "Reading · {{ time }}",
+    "physicalLogSession": "Log a past session"
   },
   "sidecar": {
     "title": "サイドカーメタデータ",

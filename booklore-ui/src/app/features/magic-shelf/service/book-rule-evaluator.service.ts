@@ -358,6 +358,7 @@ export class BookRuleEvaluatorService {
           book.pdfProgress?.percentage ?? 0,
           book.epubProgress?.percentage ?? 0,
           book.cbxProgress?.percentage ?? 0,
+          book.physicalProgress?.percentage ?? 0,
           book.audiobookProgress?.percentage ?? 0,
         ];
         return Math.max(...prg);

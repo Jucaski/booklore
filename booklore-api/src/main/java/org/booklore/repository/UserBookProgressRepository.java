@@ -107,7 +107,9 @@ public interface UserBookProgressRepository extends JpaRepository<UserBookProgre
             ubp.epubProgress = NULL,
             ubp.epubProgressPercent = NULL,
             ubp.cbxProgress = NULL,
-            ubp.cbxProgressPercent = NULL
+            ubp.cbxProgressPercent = NULL,
+            ubp.physicalProgress = NULL,
+            ubp.physicalProgressPercent = NULL
         WHERE ubp.user.id = :userId
           AND ubp.book.id IN :bookIds
     """)

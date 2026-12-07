@@ -111,7 +111,7 @@ export class MainDashboardComponent implements OnInit {
   }
 
   private hasEbookProgress(book: Book): boolean {
-    return !!(book.epubProgress || book.pdfProgress || book.cbxProgress || book.koreaderProgress || book.koboProgress);
+    return !!(book.epubProgress || book.pdfProgress || book.cbxProgress || book.physicalProgress || book.koreaderProgress || book.koboProgress);
   }
 
   private getLatestAddedBooks(maxItems: number, sortBy?: string): Observable<Book[]> {

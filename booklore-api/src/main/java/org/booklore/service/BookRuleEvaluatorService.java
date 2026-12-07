@@ -779,7 +779,8 @@ public class BookRuleEvaluatorService {
                 Expression<Float> pdf = cb.coalesce(progressJoin.get("pdfProgressPercent"), 0f);
                 Expression<Float> epub = cb.coalesce(progressJoin.get("epubProgressPercent"), 0f);
                 Expression<Float> cbx = cb.coalesce(progressJoin.get("cbxProgressPercent"), 0f);
-                yield cb.function("GREATEST", Float.class, koreader, kobo, pdf, epub, cbx);
+                Expression<Float> physical = cb.coalesce(progressJoin.get("physicalProgressPercent"), 0f);
+                yield cb.function("GREATEST", Float.class, koreader, kobo, pdf, epub, cbx, physical);
             }
             case FILE_TYPE -> cb.function("SUBSTRING_INDEX", String.class,
                     root.get("fileName"), cb.literal("."), cb.literal(-1));

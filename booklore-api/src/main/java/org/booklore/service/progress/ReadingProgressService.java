@@ -9,6 +9,7 @@ import org.booklore.model.dto.progress.EpubProgress;
 import org.booklore.model.dto.progress.KoboProgress;
 import org.booklore.model.dto.progress.KoProgress;
 import org.booklore.model.dto.progress.PdfProgress;
+import org.booklore.model.dto.progress.PhysicalProgress;
 import org.booklore.model.dto.request.BookFileProgress;
 import org.booklore.model.dto.request.ReadProgressRequest;
 import org.booklore.model.dto.response.BookStatusUpdateResponse;
@@ -135,6 +136,13 @@ public class ReadingProgressService {
                     .build());
         }
 
+        if (progress.getPhysicalProgress() != null || progress.getPhysicalProgressPercent() != null) {
+            book.setPhysicalProgress(PhysicalProgress.builder()
+                    .page(progress.getPhysicalProgress())
+                    .percentage(roundToOneDecimal(progress.getPhysicalProgressPercent()))
+                    .build());
+        }
+
         if (progress.getCbxProgress() != null || progress.getCbxProgressPercent() != null) {
             book.setCbxProgress(CbxProgress.builder()
                     .page(progress.getCbxProgress())
@@ -211,7 +219,9 @@ public class ReadingProgressService {
 
         Float percentage;
 
-        if (request.getFileProgress() != null) {
+        if (request.getPhysicalProgress() != null) {
+            percentage = updatePhysicalProgress(progress, book, request.getPhysicalProgress());
+        } else if (request.getFileProgress() != null) {
             BookFileProgress fileProgress = request.getFileProgress();
             percentage = fileProgress.progressPercent();
 
@@ -372,6 +382,28 @@ public class ReadingProgressService {
         progress.setPdfProgress(pdfProgress.getPage());
         float percentage = pdfProgress.getPercentage();
         return Math.round(percentage * 10f) / 10f;
+    }
+
+    private Float updatePhysicalProgress(UserBookProgressEntity progress, BookEntity book, PhysicalProgress physicalProgress) {
+        if (!Boolean.TRUE.equals(book.getIsPhysical())) {
+            throw ApiError.UNSUPPORTED_BOOK_TYPE.createException();
+        }
+        Integer pageCount = book.getMetadata() != null ? book.getMetadata().getPageCount() : null;
+        int page = Math.max(0, physicalProgress.getPage());
+
+        Float percentage;
+        if (pageCount != null && pageCount > 0) {
+            page = Math.min(page, pageCount);
+            percentage = page * 100f / pageCount;
+        } else {
+            percentage = physicalProgress.getPercentage();
+        }
+
+        progress.setPhysicalProgress(page);
+        if (percentage == null) return null;
+        percentage = Math.round(Math.max(0f, Math.min(100f, percentage)) * 10f) / 10f;
+        progress.setPhysicalProgressPercent(percentage);
+        return percentage;
     }
 
     private Float updateCbxProgress(UserBookProgressEntity progress, CbxProgress cbxProgress) {

@@ -103,6 +103,7 @@ export class SortService {
       book.epubProgress?.percentage
       ?? book.pdfProgress?.percentage
       ?? book.cbxProgress?.percentage
+      ?? book.physicalProgress?.percentage
       ?? book.audiobookProgress?.percentage
       ?? book.koreaderProgress?.percentage
       ?? book.koboProgress?.percentage

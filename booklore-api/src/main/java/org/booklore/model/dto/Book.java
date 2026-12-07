@@ -23,6 +23,7 @@ public class Book {
     private BookMetadata metadata;
     private Float metadataMatchScore;
     private PdfProgress pdfProgress;
+    private PhysicalProgress physicalProgress;
     private EpubProgress epubProgress;
     private CbxProgress cbxProgress;
     private AudiobookProgress audiobookProgress;

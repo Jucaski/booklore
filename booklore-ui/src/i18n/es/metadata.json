@@ -18,7 +18,8 @@
     "headerProgressDelta": "Delta de progreso",
     "headerLocation": "Ubicación",
     "page": "Página",
-    "audio": "Audio"
+    "audio": "Audio",
+    "physical": "Físico"
   },
   "editor": {
     "ebookCover": "Portada del ebook",
@@ -375,7 +376,10 @@
       "deleteBookMessage": "¿Estás seguro de que deseas eliminar \"{{ title }}\"?\n\nEsto eliminará permanentemente el registro del libro de tu biblioteca.\n\nEsta acción no se puede deshacer.",
       "deleteBookAllFilesMessage": "¿Estás seguro de que deseas eliminar \"{{ title }}\"?\n\nEsto eliminará permanentemente el registro del libro Y todos los archivos asociados de tu sistema de archivos.\n\nEsta acción no se puede deshacer.",
       "deleteEverythingBtn": "Eliminar todo"
-    }
+    },
+    "physicalStartReading": "Empezar a leer",
+    "physicalReadingActive": "Leyendo · {{ time }}",
+    "physicalLogSession": "Registrar una sesión pasada"
   },
   "sidecar": {
     "title": "Metadatos Sidecar",

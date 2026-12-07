@@ -50,6 +50,9 @@ public class MobileBookDetail {
     private PdfProgress pdfProgress;
     private CbxProgress cbxProgress;
     private AudiobookProgress audiobookProgress;
+    /** A paper book: no files, progress is tracked by page with the reading timer. */
+    private Boolean isPhysical;
+    private PhysicalProgress physicalProgress;
 
     @Data
     @Builder
@@ -58,6 +61,16 @@ public class MobileBookDetail {
     public static class EpubProgress {
         private String cfi;
         private String href;
+        private Float percentage;
+        private Instant updatedAt;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class PhysicalProgress {
+        private Integer page;
         private Float percentage;
         private Instant updatedAt;
     }

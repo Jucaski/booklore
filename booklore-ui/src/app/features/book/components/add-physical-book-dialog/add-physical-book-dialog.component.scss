@@ -152,3 +152,129 @@
     padding: 0.5rem;
   }
 }
+
+.lookup-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.lookup-hint {
+  color: var(--text-secondary-color);
+  font-size: 0.8rem;
+}
+
+.lookup-results {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.25rem 0 0.5rem;
+}
+
+.lookup-result {
+  display: flex;
+  gap: 0.5rem;
+  flex: 0 0 240px;
+  padding: 0.5rem;
+  text-align: left;
+  background: var(--ground-background, transparent);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-color);
+  cursor: pointer;
+  font: inherit;
+
+  &:hover {
+    border-color: var(--primary-color);
+  }
+
+  &.selected {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 1px var(--primary-color);
+  }
+}
+
+.result-cover {
+  flex: 0 0 48px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--border-color);
+  border-radius: 3px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.result-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.result-title {
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.result-meta {
+  font-size: 0.75rem;
+  color: var(--text-secondary-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.result-provider {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--primary-color);
+}
+
+.cover-row {
+  align-items: center;
+}
+
+.cover-preview {
+  flex: 0 0 80px;
+  height: 120px;
+  margin-left: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--border-color);
+  border-radius: 4px;
+  overflow: hidden;
+  font-size: 1.5rem;
+  color: var(--text-secondary-color);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.series-row {
+  display: flex;
+  gap: 0.375rem;
+
+  .series-number {
+    flex: 0 0 70px;
+
+    ::ng-deep input {
+      width: 100%;
+    }
+  }
+}

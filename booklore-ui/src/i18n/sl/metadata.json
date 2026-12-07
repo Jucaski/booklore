@@ -18,7 +18,8 @@
         "headerProgressDelta": "Razlika v napredku",
         "headerLocation": "Lokacija",
         "page": "Stran",
-        "audio": "Avdio"
+        "audio": "Avdio",
+        "physical": "Physical"
     },
     "editor": {
         "ebookCover": "Platnica e-knjige",
@@ -375,7 +376,10 @@
             "deleteBookMessage": "Ali ste prepričani, da želite izbrisati \"{{ title }}\"?\n\nTo bo trajno odstranilo zapis o knjigi iz knjižnice.",
             "deleteBookAllFilesMessage": "Ali ste prepričani, da želite izbrisati \"{{ title }}\"?\n\nTo bo trajno odstranilo zapis o knjigi IN vse povezane datoteke.",
             "deleteEverythingBtn": "Izbriši vse"
-        }
+        },
+        "physicalStartReading": "Start reading",
+        "physicalReadingActive": "Reading · {{ time }}",
+        "physicalLogSession": "Log a past session"
     },
     "sidecar": {
         "title": "Sidecar metapodatki",

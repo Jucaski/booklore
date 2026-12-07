@@ -67,7 +67,24 @@ public class BookMetadataService {
     public Flux<BookMetadata> getProspectiveMetadataListForBookId(long bookId, FetchMetadataRequest request) {
         BookEntity bookEntity = bookRepository.findById(bookId).orElseThrow(() -> ApiError.BOOK_NOT_FOUND.createException(bookId));
         Book book = bookMapper.toBook(bookEntity);
+        return streamProspectiveMetadata(book, request);
+    }
 
+    /**
+     * Search metadata providers without an existing book, e.g. when registering a physical book by ISBN.
+     */
+    public Flux<BookMetadata> getProspectiveMetadataList(FetchMetadataRequest request) {
+        Book book = Book.builder()
+                .isPhysical(true)
+                .metadata(BookMetadata.builder().build())
+                .build();
+        return streamProspectiveMetadata(book, request);
+    }
+
+    private Flux<BookMetadata> streamProspectiveMetadata(Book book, FetchMetadataRequest request) {
+        if (request == null || request.getProviders() == null) {
+            return Flux.empty();
+        }
         return Flux.fromIterable(request.getProviders())
                 .flatMap(provider ->
                     Mono.fromCallable(() -> fetchMetadataListFromAProvider(provider, book, request))

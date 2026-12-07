@@ -18,7 +18,8 @@
     "headerProgressDelta": "Изменение прогресса",
     "headerLocation": "Местоположение",
     "page": "Страница",
-    "audio": "Аудио"
+    "audio": "Аудио",
+    "physical": "Physical"
   },
   "editor": {
     "ebookCover": "Обложка электронной книги",
@@ -375,7 +376,10 @@
       "deleteBookMessage": "Вы уверены, что хотите удалить «{{ title }}»?\n\nЭто безвозвратно удалит запись о книге из Вашей библиотеки.\n\nЭто действие нельзя отменить.",
       "deleteBookAllFilesMessage": "Вы уверены, что хотите удалить «{{ title }}»?\n\nЭто безвозвратно удалит запись о книге И все связанные файлы из Вашей файловой системы.\n\nЭто действие нельзя отменить.",
       "deleteEverythingBtn": "Удалить всё"
-    }
+    },
+    "physicalStartReading": "Start reading",
+    "physicalReadingActive": "Reading · {{ time }}",
+    "physicalLogSession": "Log a past session"
   },
   "sidecar": {
     "title": "Сопроводительные метаданные",

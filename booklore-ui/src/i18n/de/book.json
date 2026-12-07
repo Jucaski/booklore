@@ -429,7 +429,21 @@
     "validationTitleOrIsbn": "Titel oder ISBN ist erforderlich",
     "validationReady": "Bereit zum Erstellen",
     "cancelButton": "Abbrechen",
-    "addButton": "Physisches Buch hinzufügen"
+    "addButton": "Physisches Buch hinzufügen",
+    "lookupLabel": "Find by ISBN or title",
+    "lookupPlaceholder": "Scan or type an ISBN, or a title",
+    "lookupButton": "Search",
+    "lookupHint": "Pick a result to fill in the form, or fill it in manually.",
+    "lookupNoProviders": "No metadata providers are enabled. Fill in the form manually.",
+    "lookupNoResults": "Nothing found. Fill in the form manually.",
+    "lookupPages": "{{ count }} pages",
+    "coverLabel": "Cover image URL",
+    "coverPlaceholder": "https://…",
+    "coverHint": "Optional. You can also upload a cover later from the book page.",
+    "subtitleLabel": "Subtitle",
+    "seriesLabel": "Series",
+    "validationTitleRequired": "Title is required",
+    "validationPageCountRequired": "Page count is required to track reading progress"
   },
   "fileUploader": {
     "title": "Zusätzliche Datei hochladen",
@@ -834,6 +848,37 @@
       "loadFailedDetail": "Failed to load highlights for this book.",
       "deleteSuccessDetail": "Highlight deleted successfully.",
       "deleteFailedDetail": "Failed to delete highlight."
+    }
+  },
+  "physicalReading": {
+    "timerTitle": "Reading session",
+    "logTitle": "Log a past session",
+    "startPageLabel": "Starting page",
+    "endPageLabel": "What page are you on?",
+    "ofPages": "of {{ count }}",
+    "pagesRead": "{{ count }} pages read",
+    "fromPage": "from page {{ page }}",
+    "startButton": "Start",
+    "pauseButton": "Pause",
+    "resumeButton": "Resume",
+    "stopButton": "Stop",
+    "saveButton": "Save",
+    "backButton": "Keep reading",
+    "discardButton": "Discard",
+    "cancelButton": "Cancel",
+    "statusRunning": "Reading",
+    "statusPaused": "Paused",
+    "closeHint": "You can close this window: the timer keeps running, even if you reload the page.",
+    "otherSessionActive": "You are already timing \"{{ title }}\". Stop that session first.",
+    "logDateLabel": "Started at",
+    "logDurationLabel": "Time spent reading",
+    "logHint": "For the times you read without the timer. Your current page only moves forward.",
+    "indicatorLabel": "Reading session of {{ title }}",
+    "toast": {
+      "savedSummary": "Session saved",
+      "savedDetail": "Your reading of \"{{ title }}\" was recorded.",
+      "errorSummary": "Could not save the session",
+      "errorDetail": "Please try again. The timer was kept."
     }
   }
 }

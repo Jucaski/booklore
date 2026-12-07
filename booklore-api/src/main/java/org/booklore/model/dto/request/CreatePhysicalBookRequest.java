@@ -27,4 +27,8 @@ public class CreatePhysicalBookRequest {
     private String language;
     private Integer pageCount;
     private List<String> categories;
+    private String subtitle;
+    private String seriesName;
+    private Float seriesNumber;
+    private String thumbnailUrl;
 }

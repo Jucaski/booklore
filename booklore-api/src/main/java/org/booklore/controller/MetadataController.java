@@ -56,6 +56,15 @@ public class MetadataController {
         return bookMetadataService.getProspectiveMetadataListForBookId(bookId, fetchMetadataRequest);
     }
 
+    @Operation(summary = "Search metadata without a book", description = "Search metadata providers by ISBN, title or author without an existing book, e.g. to register a physical book. Requires library management or metadata edit permission, or admin.")
+    @ApiResponse(responseCode = "200", description = "Prospective metadata returned successfully")
+    @PostMapping(value = "/metadata/prospective", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    @PreAuthorize("@securityUtil.canManageLibrary() or @securityUtil.canEditMetadata() or @securityUtil.isAdmin()")
+    public Flux<BookMetadata> searchMetadata(
+            @Parameter(description = "Fetch metadata request") @RequestBody FetchMetadataRequest fetchMetadataRequest) {
+        return bookMetadataService.getProspectiveMetadataList(fetchMetadataRequest);
+    }
+
     @Operation(summary = "Update book metadata", description = "Update metadata for a book. Requires metadata edit permission or admin.")
     @ApiResponse(responseCode = "200", description = "Metadata updated successfully")
     @PutMapping("/{bookId}/metadata")

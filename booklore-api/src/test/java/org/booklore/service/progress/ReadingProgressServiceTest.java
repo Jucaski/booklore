@@ -6,6 +6,7 @@ import org.booklore.model.dto.Book;
 import org.booklore.model.dto.BookLoreUser;
 import org.booklore.model.dto.progress.EpubProgress;
 import org.booklore.model.dto.progress.PdfProgress;
+import org.booklore.model.dto.progress.PhysicalProgress;
 import org.booklore.model.dto.request.ReadProgressRequest;
 import org.booklore.model.dto.response.BookStatusUpdateResponse;
 import org.booklore.model.entity.*;
@@ -375,5 +376,62 @@ class ReadingProgressServiceTest {
 
         verify(userBookProgressRepository).bulkResetKoboProgress(eq(1L), anyList());
         verify(koboReadingStateService).deleteReadingState(1L);
+    }
+
+    private UserBookProgressEntity runPhysicalProgressUpdate(UserBookProgressEntity progress, Integer pageCount, int page, Boolean isPhysical) {
+        long bookId = 3L;
+        BookEntity book = new BookEntity();
+        book.setId(bookId);
+        book.setIsPhysical(isPhysical);
+        book.setBookFiles(new ArrayList<>());
+        BookMetadataEntity metadata = new BookMetadataEntity();
+        metadata.setPageCount(pageCount);
+        book.setMetadata(metadata);
+
+        BookLoreUser user = mock(BookLoreUser.class);
+        when(user.getId()).thenReturn(2L);
+        when(authenticationService.getAuthenticatedUser()).thenReturn(user);
+        when(bookRepository.findByIdWithBookFiles(bookId)).thenReturn(Optional.of(book));
+
+        BookLoreUserEntity userEntity = new BookLoreUserEntity();
+        userEntity.setId(2L);
+        when(userRepository.findById(2L)).thenReturn(Optional.of(userEntity));
+        when(userBookProgressRepository.findByUserIdAndBookId(2L, bookId)).thenReturn(Optional.of(progress));
+
+        ReadProgressRequest req = new ReadProgressRequest();
+        req.setBookId(bookId);
+        req.setPhysicalProgress(PhysicalProgress.builder().page(page).build());
+
+        readingProgressService.updateReadProgress(req);
+        return progress;
+    }
+
+    @Test
+    void updateReadProgress_physical_derivesPercentageFromPageCount() {
+        UserBookProgressEntity progress = runPhysicalProgressUpdate(new UserBookProgressEntity(), 400, 100, true);
+
+        verify(userBookProgressRepository).save(progress);
+        assertEquals(100, progress.getPhysicalProgress());
+        assertEquals(25f, progress.getPhysicalProgressPercent());
+        assertEquals(ReadStatus.READING, progress.getReadStatus());
+        assertNull(progress.getDateFinished());
+        verifyNoInteractions(userBookFileProgressRepository);
+    }
+
+    @Test
+    void updateReadProgress_physical_lastPage_marksReadWithDateFinished() {
+        UserBookProgressEntity progress = runPhysicalProgressUpdate(new UserBookProgressEntity(), 400, 420, true);
+
+        assertEquals(400, progress.getPhysicalProgress());
+        assertEquals(100f, progress.getPhysicalProgressPercent());
+        assertEquals(ReadStatus.READ, progress.getReadStatus());
+        assertNotNull(progress.getDateFinished());
+    }
+
+    @Test
+    void updateReadProgress_physical_rejectsBooksThatAreNotPhysical() {
+        assertThrows(APIException.class,
+                () -> runPhysicalProgressUpdate(new UserBookProgressEntity(), 400, 10, false));
+        verify(userBookProgressRepository, never()).save(any());
     }
 }

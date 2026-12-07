@@ -18,7 +18,8 @@
     "headerProgressDelta": "Fortschrittsänderung",
     "headerLocation": "Position",
     "page": "Seite",
-    "audio": "Audio"
+    "audio": "Audio",
+    "physical": "Physical"
   },
   "editor": {
     "ebookCover": "E-Book-Cover",
@@ -375,7 +376,10 @@
       "deleteBookMessage": "Möchten Sie \"{{ title }}\" wirklich löschen?\n\nDer Bucheintrag wird dauerhaft aus Ihrer Bibliothek entfernt.\n\nDiese Aktion kann nicht rückgängig gemacht werden.",
       "deleteBookAllFilesMessage": "Möchten Sie \"{{ title }}\" wirklich löschen?\n\nDer Bucheintrag UND alle zugehörigen Dateien werden dauerhaft von Ihrem Dateisystem entfernt.\n\nDiese Aktion kann nicht rückgängig gemacht werden.",
       "deleteEverythingBtn": "Alles löschen"
-    }
+    },
+    "physicalStartReading": "Start reading",
+    "physicalReadingActive": "Reading · {{ time }}",
+    "physicalLogSession": "Log a past session"
   },
   "sidecar": {
     "title": "Sidecar-Metadaten",

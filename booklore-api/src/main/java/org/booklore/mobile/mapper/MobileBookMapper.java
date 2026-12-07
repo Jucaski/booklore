@@ -31,6 +31,7 @@ public interface MobileBookMapper {
     @Mapping(target = "lastReadTime", source = "progress.lastReadTime")
     @Mapping(target = "readProgress", source = "progress", qualifiedByName = "mapReadProgress")
     @Mapping(target = "primaryFileType", source = "book", qualifiedByName = "mapPrimaryFileType")
+    @Mapping(target = "isPhysical", source = "book.isPhysical")
     MobileBookSummary toSummary(BookEntity book, UserBookProgressEntity progress);
 
     @Mapping(target = "id", source = "book.id")
@@ -64,6 +65,8 @@ public interface MobileBookMapper {
     @Mapping(target = "pdfProgress", source = "progress", qualifiedByName = "mapPdfProgress")
     @Mapping(target = "cbxProgress", source = "progress", qualifiedByName = "mapCbxProgress")
     @Mapping(target = "audiobookProgress", source = "fileProgress", qualifiedByName = "mapAudiobookProgress")
+    @Mapping(target = "isPhysical", source = "book.isPhysical")
+    @Mapping(target = "physicalProgress", source = "progress", qualifiedByName = "mapPhysicalProgress")
     MobileBookDetail toDetail(BookEntity book, UserBookProgressEntity progress, UserBookFileProgressEntity fileProgress);
 
     @Named("mapAuthors")
@@ -137,6 +140,9 @@ public interface MobileBookMapper {
         if (progress.getCbxProgressPercent() != null) {
             return progress.getCbxProgressPercent();
         }
+        if (progress.getPhysicalProgressPercent() != null) {
+            return progress.getPhysicalProgressPercent();
+        }
         return null;
     }
 
@@ -161,6 +167,18 @@ public interface MobileBookMapper {
         return MobileBookDetail.PdfProgress.builder()
                 .page(progress.getPdfProgress())
                 .percentage(progress.getPdfProgressPercent())
+                .updatedAt(progress.getLastReadTime())
+                .build();
+    }
+
+    @Named("mapPhysicalProgress")
+    default MobileBookDetail.PhysicalProgress mapPhysicalProgress(UserBookProgressEntity progress) {
+        if (progress == null || progress.getPhysicalProgress() == null) {
+            return null;
+        }
+        return MobileBookDetail.PhysicalProgress.builder()
+                .page(progress.getPhysicalProgress())
+                .percentage(progress.getPhysicalProgressPercent())
                 .updatedAt(progress.getLastReadTime())
                 .build();
     }

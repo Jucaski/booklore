@@ -7,6 +7,9 @@ import org.booklore.model.dto.progress.PdfProgress;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
+import jakarta.validation.Valid;
+import org.booklore.model.dto.progress.PhysicalProgress;
+
 import java.time.Instant;
 
 @Data
@@ -25,10 +28,13 @@ public class ReadProgressRequest {
     @Deprecated
     private AudiobookProgress audiobookProgress;
 
+    @Valid
+    private PhysicalProgress physicalProgress;
+
     private Instant dateFinished;
 
     @AssertTrue(message = "At least one progress field must be provided")
     public boolean isProgressValid() {
-        return fileProgress != null || epubProgress != null || pdfProgress != null || cbxProgress != null || audiobookProgress != null || dateFinished != null;
+        return fileProgress != null || physicalProgress != null || epubProgress != null || pdfProgress != null || cbxProgress != null || audiobookProgress != null || dateFinished != null;
     }
 }

@@ -22,6 +22,7 @@ import org.booklore.service.book.BookService;
 import org.booklore.service.book.BookUpdateService;
 import org.booklore.service.book.DuplicateDetectionService;
 import org.booklore.service.book.PhysicalBookService;
+import org.booklore.service.metadata.BookCoverService;
 import org.booklore.service.metadata.BookMetadataService;
 import org.booklore.service.progress.ReadingProgressService;
 import org.booklore.service.recommender.BookRecommendationService;
@@ -36,6 +37,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.Resource;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -48,6 +50,7 @@ import java.util.Set;
 @RequestMapping("/api/v1/books")
 @RestController
 @AllArgsConstructor
+@Slf4j
 public class BookController {
 
     private final BookService bookService;
@@ -57,6 +60,7 @@ public class BookController {
     private final BookMetadataService bookMetadataService;
     private final ReadingProgressService readingProgressService;
     private final PhysicalBookService physicalBookService;
+    private final BookCoverService bookCoverService;
     private final DuplicateDetectionService duplicateDetectionService;
 
     @Operation(summary = "Get all books", description = "Retrieve a list of all books. Optionally include descriptions.")
@@ -92,7 +96,16 @@ public class BookController {
     @PreAuthorize("@securityUtil.canManageLibrary() or @securityUtil.isAdmin()")
     public ResponseEntity<Book> createPhysicalBook(
             @Parameter(description = "Physical book creation request") @RequestBody @Valid CreatePhysicalBookRequest request) {
-        return ResponseEntity.status(201).body(physicalBookService.createPhysicalBook(request));
+        Book book = physicalBookService.createPhysicalBook(request);
+        if (request.getThumbnailUrl() != null && !request.getThumbnailUrl().isBlank()) {
+            try {
+                bookCoverService.updateCoverFromUrl(book.getId(), request.getThumbnailUrl());
+                book = bookService.getBook(book.getId(), false);
+            } catch (Exception e) {
+                log.warn("Created physical book {} but could not download cover from {}: {}", book.getId(), request.getThumbnailUrl(), e.getMessage());
+            }
+        }
+        return ResponseEntity.status(201).body(book);
     }
 
     @Operation(summary = "Delete books", description = "Delete one or more books by their IDs. Requires admin or delete permission.")

@@ -18,7 +18,8 @@
     "headerProgressDelta": "进度变化",
     "headerLocation": "位置",
     "page": "页面",
-    "audio": "音频"
+    "audio": "音频",
+    "physical": "Physical"
   },
   "editor": {
     "ebookCover": "电子书封面",
@@ -375,7 +376,10 @@
       "deleteBookMessage": "确定要删除「{{ title }}」吗？\n\n这将从您的书库中永久删除图书记录。\n\n此操作无法撤销。",
       "deleteBookAllFilesMessage": "确定要删除「{{ title }}」吗？\n\n这将从您的文件系统中永久删除图书记录及所有关联文件。\n\n此操作无法撤销。",
       "deleteEverythingBtn": "删除所有"
-    }
+    },
+    "physicalStartReading": "Start reading",
+    "physicalReadingActive": "Reading · {{ time }}",
+    "physicalLogSession": "Log a past session"
   },
   "sidecar": {
     "title": "Sidecar 元数据",

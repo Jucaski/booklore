@@ -29,7 +29,7 @@ public class ReadingSessionEntity {
     private BookEntity book;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "book_type", nullable = false)
+    @Column(name = "book_type")
     private BookFileType bookType;
 
     @Column(name = "start_time", nullable = false)

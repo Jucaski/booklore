@@ -11,8 +11,11 @@ import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
 import {BookService} from '../../service/book.service';
 import {LibraryService} from '../../service/library.service';
 import {Library} from '../../model/library.model';
-import {CreatePhysicalBookRequest} from '../../model/book.model';
-import {filter, take} from 'rxjs/operators';
+import {BookMetadata, CreatePhysicalBookRequest} from '../../model/book.model';
+import {BookMetadataService} from '../../service/book-metadata.service';
+import {AppSettingsService} from '../../../../shared/service/app-settings.service';
+import {Subject} from 'rxjs';
+import {filter, take, takeUntil} from 'rxjs/operators';
 import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {TranslocoDirective} from '@jsverse/transloco';
 
@@ -39,6 +42,18 @@ export class AddPhysicalBookDialogComponent implements OnInit {
   private bookService = inject(BookService);
   private libraryService = inject(LibraryService);
   private destroyRef = inject(DestroyRef);
+  private bookMetadataService = inject(BookMetadataService);
+  private appSettingsService = inject(AppSettingsService);
+  private cancelSearch$ = new Subject<void>();
+
+  // Metadata lookup (by ISBN or title)
+  lookupQuery: string = '';
+  providers: string[] = [];
+  searching: boolean = false;
+  searched: boolean = false;
+  results: BookMetadata[] = [];
+  selectedResult: BookMetadata | null = null;
+  private lookupIsbn: string | null = null;
 
   libraries: Library[] = [];
   selectedLibraryId: number | null = null;
@@ -51,6 +66,11 @@ export class AddPhysicalBookDialogComponent implements OnInit {
   language: string = '';
   pageCount: number | null = null;
   categories: string[] = [];
+  subtitle: string = '';
+  seriesName: string = '';
+  seriesNumber: number | null = null;
+  thumbnailUrl: string = '';
+  coverLoadFailed: boolean = false;
 
   allAuthors: string[] = [];
   allCategories: string[] = [];
@@ -73,6 +93,109 @@ export class AddPhysicalBookDialogComponent implements OnInit {
         }
       });
     this.prepareAutoComplete();
+    this.loadProviders();
+    this.destroyRef.onDestroy(() => {
+      this.cancelSearch$.next();
+      this.cancelSearch$.complete();
+    });
+  }
+
+  private loadProviders(): void {
+    this.appSettingsService.appSettings$
+      .pipe(filter(settings => !!settings), takeUntilDestroyed(this.destroyRef))
+      .subscribe(settings => {
+        const providerSettings = settings!.metadataProviderSettings ?? {};
+        this.providers = Object.entries(providerSettings)
+          .filter(([_, value]) => !!value && typeof value === 'object' && 'enabled' in value && (value as { enabled: boolean }).enabled)
+          .map(([key]) => key.charAt(0).toUpperCase() + key.slice(1))
+          // Audiobook-only provider: not useful for a printed book
+          .filter(provider => provider !== 'Audible');
+      });
+  }
+
+  private static normalizeIsbn(value: string): string | null {
+    const cleaned = value.replace(/[\s-]/g, '').toUpperCase();
+    return /^(\d{9}[\dX]|\d{13})$/.test(cleaned) ? cleaned : null;
+  }
+
+  canSearch(): boolean {
+    return !!this.lookupQuery.trim() && this.providers.length > 0 && !this.searching;
+  }
+
+  searchMetadata(): void {
+    const query = this.lookupQuery.trim();
+    if (!query || this.providers.length === 0) return;
+
+    const isbn = AddPhysicalBookDialogComponent.normalizeIsbn(query);
+    this.lookupIsbn = isbn;
+    if (isbn) {
+      this.isbn = isbn;
+    }
+
+    this.cancelSearch$.next();
+    this.results = [];
+    this.selectedResult = null;
+    this.searching = true;
+    this.searched = true;
+
+    this.bookMetadataService.searchMetadata({
+      providers: this.providers,
+      isbn: isbn ?? '',
+      title: isbn ? '' : query,
+      author: ''
+    })
+      .pipe(takeUntil(this.cancelSearch$))
+      .subscribe({
+        next: (metadata) => {
+          this.results = this.sortResults([...this.results, metadata]);
+        },
+        error: () => {
+          this.searching = false;
+        },
+        complete: () => {
+          this.searching = false;
+        }
+      });
+  }
+
+  /** Exact ISBN matches first, then results that have a cover and a page count. */
+  private sortResults(results: BookMetadata[]): BookMetadata[] {
+    const score = (m: BookMetadata) =>
+      (this.lookupIsbn && (m.isbn13 === this.lookupIsbn || m.isbn10 === this.lookupIsbn) ? 4 : 0)
+      + (m.thumbnailUrl ? 2 : 0)
+      + (m.pageCount ? 1 : 0);
+    return results
+      .map((m, index) => ({m, index}))
+      .sort((a, b) => score(b.m) - score(a.m) || a.index - b.index)
+      .map(entry => entry.m);
+  }
+
+  applyResult(result: BookMetadata): void {
+    this.selectedResult = result;
+    this.title = result.title ?? this.title;
+    this.subtitle = result.subtitle ?? '';
+    if (result.authors?.length) this.authors = [...result.authors];
+    if (result.categories?.length) this.categories = [...result.categories];
+    this.description = result.description ?? this.description;
+    this.publisher = result.publisher ?? this.publisher;
+    this.publishedDate = result.publishedDate ?? this.publishedDate;
+    this.language = result.language ?? this.language;
+    this.pageCount = result.pageCount ?? this.pageCount;
+    this.seriesName = result.seriesName ?? '';
+    this.seriesNumber = result.seriesNumber ?? null;
+    this.isbn = result.isbn13 ?? result.isbn10 ?? this.isbn;
+    if (result.thumbnailUrl) {
+      this.setThumbnailUrl(result.thumbnailUrl);
+    }
+  }
+
+  setThumbnailUrl(url: string): void {
+    this.thumbnailUrl = url;
+    this.coverLoadFailed = false;
+  }
+
+  resultYear(result: BookMetadata): string {
+    return result.publishedDate ? result.publishedDate.substring(0, 4) : '';
   }
 
   private prepareAutoComplete(): void {
@@ -136,7 +259,7 @@ export class AddPhysicalBookDialogComponent implements OnInit {
   }
 
   canCreate(): boolean {
-    return !!this.selectedLibraryId && (!!this.title.trim() || !!this.isbn.trim());
+    return !!this.selectedLibraryId && !!this.title.trim() && !!this.pageCount && this.pageCount > 0;
   }
 
   createBook(): void {
@@ -154,7 +277,11 @@ export class AddPhysicalBookDialogComponent implements OnInit {
       publishedDate: this.publishedDate.trim() || undefined,
       language: this.language.trim() || undefined,
       pageCount: this.pageCount ?? undefined,
-      categories: this.categories.length > 0 ? this.categories : undefined
+      categories: this.categories.length > 0 ? this.categories : undefined,
+      subtitle: this.subtitle.trim() || undefined,
+      seriesName: this.seriesName.trim() || undefined,
+      seriesNumber: this.seriesNumber ?? undefined,
+      thumbnailUrl: this.thumbnailUrl.trim() || undefined
     };
 
     this.bookService.createPhysicalBook(request).subscribe({

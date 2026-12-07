@@ -16,6 +16,15 @@ export class BookMetadataService {
   private sseClient = inject(SseClient);
 
   fetchBookMetadata(bookId: number, request: FetchMetadataRequest): Observable<BookMetadata> {
+    return this.streamMetadata(`${this.url}/${bookId}/metadata/prospective`, request);
+  }
+
+  /** Search metadata providers without an existing book (e.g. registering a physical book by ISBN). */
+  searchMetadata(request: Omit<FetchMetadataRequest, 'bookId'>): Observable<BookMetadata> {
+    return this.streamMetadata(`${this.url}/metadata/prospective`, request);
+  }
+
+  private streamMetadata(url: string, request: unknown): Observable<BookMetadata> {
     const token =
       this.authService.getOidcAccessToken() ||
       this.authService.getInternalAccessToken();
@@ -29,7 +38,7 @@ export class BookMetadataService {
       .set('Authorization', `Bearer ${token}`);
 
     return this.sseClient.stream(
-      `${this.url}/${bookId}/metadata/prospective`,
+      url,
       {
         keepAlive: false,
         reconnectionDelay: 1000,

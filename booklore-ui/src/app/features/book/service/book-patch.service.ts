@@ -118,6 +118,14 @@ export class BookPatchService {
   }
 
   /**
+   * Save the current page of a physical book. The server derives the percentage from the page count.
+   * dateFinished overrides the finished date when this page completes the book.
+   */
+  savePhysicalProgress(bookId: number, page: number, dateFinished?: string): Observable<void> {
+    return this.http.post<void>(`${this.url}/progress`, {bookId, physicalProgress: {page}, dateFinished});
+  }
+
+  /**
    * Save file-level progress directly using the new API.
    * This is the preferred method for per-file progress tracking.
    */
@@ -166,7 +174,7 @@ export class BookPatchService {
             const progressReset: Partial<Book> =
               type === 'KOREADER' ? {koreaderProgress: undefined} :
               type === 'KOBO' ? {koboProgress: undefined} :
-              {epubProgress: undefined, pdfProgress: undefined, cbxProgress: undefined, audiobookProgress: undefined};
+              {epubProgress: undefined, pdfProgress: undefined, cbxProgress: undefined, physicalProgress: undefined, audiobookProgress: undefined};
             return {
               ...book,
               ...progressReset,

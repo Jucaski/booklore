@@ -30,6 +30,12 @@ public class UserBookProgressEntity {
     @Column(name = "last_read_time")
     private Instant lastReadTime;
 
+    @Column(name = "physical_progress")
+    private Integer physicalProgress;
+
+    @Column(name = "physical_progress_percent")
+    private Float physicalProgressPercent;
+
     @Deprecated
     @Column(name = "pdf_progress")
     private Integer pdfProgress;

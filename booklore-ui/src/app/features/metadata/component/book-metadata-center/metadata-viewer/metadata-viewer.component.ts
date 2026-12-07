@@ -1,7 +1,7 @@
 import {AfterViewChecked, Component, DestroyRef, ElementRef, inject, Input, OnChanges, OnInit, SimpleChanges, ViewChild} from '@angular/core';
 import {Button} from 'primeng/button';
 import {AsyncPipe, DecimalPipe, NgClass} from '@angular/common';
-import {combineLatest, Observable} from 'rxjs';
+import {combineLatest, interval, Observable} from 'rxjs';
 import {BookService} from '../../../../book/service/book.service';
 import {BookFileService} from '../../../../book/service/book-file.service';
 import {Rating, RatingRateEvent} from 'primeng/rating';
@@ -18,13 +18,14 @@ import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {ProgressBar} from 'primeng/progressbar';
 import {MetadataRefreshType} from '../../../model/request/metadata-refresh-type.enum';
 import {Router} from '@angular/router';
-import {filter, map, switchMap, take, tap} from 'rxjs/operators';
+import {filter, map, startWith, switchMap, take, tap} from 'rxjs/operators';
 import {Menu} from 'primeng/menu';
 import {ResetProgressType, ResetProgressTypes} from '../../../../../shared/constants/reset-progress-type';
 import {DatePicker} from 'primeng/datepicker';
 import {ProgressSpinner} from 'primeng/progressspinner';
 import {TieredMenu} from 'primeng/tieredmenu';
 import {Image} from 'primeng/image';
+import {PhysicalReadingTimerService} from '../../../../../shared/service/physical-reading-timer.service';
 import {BookDialogHelperService} from '../../../../book/components/book-browser/book-dialog-helper.service';
 import {LibraryService} from '../../../../book/service/library.service';
 import {TagColor, TagComponent} from '../../../../../shared/components/tag/tag.component';
@@ -53,6 +54,12 @@ export class MetadataViewerComponent implements OnInit, OnChanges, AfterViewChec
   private readonly t = inject(TranslocoService);
   private libraryService = inject(LibraryService);
   private bookDialogHelperService = inject(BookDialogHelperService)
+  private physicalTimer = inject(PhysicalReadingTimerService);
+  readonly physicalSession$ = this.physicalTimer.session$;
+  readonly physicalClock$ = interval(1000).pipe(
+    startWith(0),
+    map(() => PhysicalReadingTimerService.formatClock(this.physicalTimer.elapsedMs()))
+  );
   private emailService = inject(EmailService);
   private messageService = inject(MessageService);
   private bookService = inject(BookService);
@@ -935,6 +942,9 @@ export class MetadataViewerComponent implements OnInit, OnChanges, AfterViewChec
     if (book.cbxProgress?.percentage != null) {
       return book.cbxProgress.percentage;
     }
+    if (book.physicalProgress?.percentage != null) {
+      return book.physicalProgress.percentage;
+    }
     if (book.audiobookProgress?.percentage != null) {
       return book.audiobookProgress.percentage;
     }
@@ -1254,6 +1264,10 @@ export class MetadataViewerComponent implements OnInit, OnChanges, AfterViewChec
 
   hasAnyFiles(book: Book): boolean {
     return !!book?.primaryFile || (book?.alternativeFormats?.length ?? 0) > 0;
+  }
+
+  openPhysicalReading(book: Book, mode: 'timer' | 'log'): void {
+    this.bookDialogHelperService.openPhysicalReadingDialog(book, mode);
   }
 
   isPhysicalBook(book: Book): boolean {
